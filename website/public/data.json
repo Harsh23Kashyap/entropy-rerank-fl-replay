@@ -1,0 +1,6891 @@
+{
+ "schema": 1,
+ "package_version": "1.0.0",
+ "claims": [
+  {
+   "id": "C1",
+   "text": "On 250 held-out bugs, re-ranking the SBFL top 4 lines with the authors' released InCoder entropy put a buggy line first for 32 bugs (12.8%), against 19 bugs (7.6%) for the SBFL order on the same lines and scores.",
+   "label": "released-output replay; separately implemented local validation; clean rerun",
+   "display_values": [
+    "4",
+    "19",
+    "32",
+    "250",
+    "7.6",
+    "12.8"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "The paired difference is +5.2 percentage points (Wald 95% CI +1.5 to +8.9; exact McNemar p = 0.0106, from 18 against 5 discordant bugs).",
+   "label": "released-output replay; separately implemented local validation; clean rerun",
+   "display_values": [
+    "5",
+    "18",
+    "95",
+    "1.5",
+    "5.2",
+    "8.9",
+    "0.0106"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "The paper's Table II gap for this setting, 7.8 points, lies inside that interval.",
+   "label": "released-output replay; separately implemented local validation",
+   "display_values": [
+    "7.8"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "Inside the 4-line window, buggy lines have higher released entropy than clean lines: mean AUC 0.75 over 52 windows (bootstrap 95% CI 0.663 to 0.827).",
+   "label": "released-output replay; clean rerun",
+   "display_values": [
+    "52",
+    "95",
+    "0.75",
+    "0.663",
+    "0.827"
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "Shuffling each 4-line window at random gives 18.6 expected Top-1 hits of 250, close to the SBFL order's 19.",
+   "label": "released-output replay; separately implemented local validation; clean rerun",
+   "display_values": [
+    "19",
+    "250",
+    "18.6"
+   ]
+  },
+  {
+   "id": "C6",
+   "text": "Only 105 of 250 cohort bugs can score for either method: 96 have an empty released entropy file and 49 flag no buggy line.",
+   "label": "released-output replay; separately implemented local validation; clean rerun",
+   "display_values": [
+    "49",
+    "96",
+    "105",
+    "250"
+   ]
+  },
+  {
+   "id": "C7",
+   "text": "The Top-1 difference is positive in 5 of 6 Defects4J projects and negative in Mockito (2 against 3 of 19 bugs); no single project reaches p below 0.05.",
+   "label": "released-output replay; separately implemented local validation; clean rerun",
+   "display_values": [
+    "2",
+    "3",
+    "5",
+    "6",
+    "19",
+    "0.05"
+   ]
+  },
+  {
+   "id": "C8",
+   "text": "At the 9-line window, Top-1 is 38 against 19 bugs of 250 (unadjusted p = 0.0019).",
+   "label": "released-output replay; separately implemented local validation; clean rerun",
+   "display_values": [
+    "19",
+    "38",
+    "250",
+    "0.0019"
+   ]
+  },
+  {
+   "id": "C9",
+   "text": "Running the released script on the released files gives the same SBFL counts as Table II (24, 61 and 94 for Top-1, Top-3 and Top-5) but re-rank counts of 28, 65 and 75 against Table II's 55, 117 and 141; the released entropy files cover 368 of the paper's 395 bugs.",
+   "label": "released-output replay; actual local execution; separately implemented local validation; clean rerun",
+   "display_values": [
+    "24",
+    "28",
+    "55",
+    "61",
+    "65",
+    "75",
+    "94",
+    "117",
+    "141",
+    "368",
+    "395"
+   ]
+  },
+  {
+   "id": "C10",
+   "text": "No entropy was computed here: a fresh InCoder 6.7B run is unrun on this laptop's CPU.",
+   "label": "unrun",
+   "display_values": [
+    "6"
+   ]
+  }
+ ],
+ "chart": {
+  "n": 250,
+  "rerank": 32,
+  "sbfl": 19,
+  "shuffle": 18.6,
+  "can_score": 105
+ },
+ "example": "Closure-63",
+ "cases": [
+  {
+   "bug": "Closure-126",
+   "project": "Closure",
+   "k4": [
+    1,
+    1
+   ],
+   "source_sha256": "70d0013c6a67c0da07478ab2214ab2b0006e6185435835f357e57f11a5ebc968",
+   "window": [
+    {
+     "code": "Node finallyBlock = n.getLastChild();",
+     "sbfl_slot": 1,
+     "rerank_slot": 1,
+     "buggy": true,
+     "sus": 1.0,
+     "entropy": 0.340576171875
+    },
+    {
+     "code": "tryMinimizeExits(finallyBlock, exitType, labelName);",
+     "sbfl_slot": 2,
+     "rerank_slot": 2,
+     "buggy": true,
+     "sus": 1.0,
+     "entropy": 0.0187225341796875
+    },
+    {
+     "code": "Node tryBlock = n.getFirstChild();",
+     "sbfl_slot": 3,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.5773502691896258,
+     "entropy": 0.177978515625
+    },
+    {
+     "code": "tryMinimizeExits(tryBlock, exitType, labelName);",
+     "sbfl_slot": 4,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.5773502691896258,
+     "entropy": 0.0721435546875
+    }
+   ],
+   "outcome": "both"
+  },
+  {
+   "bug": "Closure-63",
+   "project": "Closure",
+   "k4": [
+    4,
+    1
+   ],
+   "source_sha256": "ac490556fa43943f2fa402b7ffa65492a2179c600899b2d63a10549aece84258",
+   "window": [
+    {
+     "code": "b.append(sourceExcerpt);",
+     "sbfl_slot": 1,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.4472135954999579,
+     "entropy": 0.07391357421875
+    },
+    {
+     "code": "b.append('\\n');",
+     "sbfl_slot": 2,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.4472135954999579,
+     "entropy": 0.440185546875
+    },
+    {
+     "code": "int charno = error.getCharno();",
+     "sbfl_slot": 3,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.4472135954999579,
+     "entropy": 0.8798828125
+    },
+    {
+     "code": "if (excerpt.equals(LINE)",
+     "sbfl_slot": 4,
+     "rerank_slot": 1,
+     "buggy": true,
+     "sus": 0.4472135954999579,
+     "entropy": 3.22265625
+    }
+   ],
+   "outcome": "rerank_only"
+  },
+  {
+   "bug": "Lang-30",
+   "project": "Lang",
+   "k4": [
+    3,
+    2
+   ],
+   "source_sha256": "2b35bcd7e3b15a8da5bbce25d5626c4732ac4c4b31dafb4b836c7b399b8d9d82",
+   "window": [
+    {
+     "code": "if (cs == null || searchChars == null) {",
+     "sbfl_slot": 1,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.4472135954999579,
+     "entropy": 0.035125732421875
+    },
+    {
+     "code": "int csLen = cs.length();",
+     "sbfl_slot": 2,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.4472135954999579,
+     "entropy": 0.259765625
+    },
+    {
+     "code": "int searchLen = searchChars.length;",
+     "sbfl_slot": 3,
+     "rerank_slot": 3,
+     "buggy": true,
+     "sus": 0.4472135954999579,
+     "entropy": 0.07818603515625
+    },
+    {
+     "code": "for (int i = 0; i < csLen; i++) {",
+     "sbfl_slot": 4,
+     "rerank_slot": 2,
+     "buggy": true,
+     "sus": 0.4472135954999579,
+     "entropy": 0.12060546875
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Closure-92",
+   "project": "Closure",
+   "k4": [
+    99,
+    99
+   ],
+   "source_sha256": "a33517fa7b9323f277c4f505b70d5d734bf32ce4642489a398d47952e415e7f6",
+   "window": [
+    {
+     "code": "Node assign = n.getFirstChild();",
+     "sbfl_slot": 1,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.1889822365046136,
+     "entropy": 0.12237548828125
+    },
+    {
+     "code": "value = assign.getLastChild();",
+     "sbfl_slot": 2,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.1889822365046136,
+     "entropy": 0.61865234375
+    },
+    {
+     "code": "} else if (n.getType() == Token.VAR) {",
+     "sbfl_slot": 3,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.1889822365046136,
+     "entropy": 0.64404296875
+    },
+    {
+     "code": "providedNames.get(prefixNs).addProvide(",
+     "sbfl_slot": 4,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.17407765595569785,
+     "entropy": 0.60595703125
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Math-3",
+   "project": "Math",
+   "k4": [
+    2,
+    1
+   ],
+   "source_sha256": "a9217bdd0000e086acef1a77182649a8f8af6ab93101d162367ece94caff880b",
+   "window": [
+    {
+     "code": "final int len = a.length;",
+     "sbfl_slot": 1,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.2886751345948129,
+     "entropy": 0.23486328125
+    },
+    {
+     "code": "if (len != b.length) {",
+     "sbfl_slot": 2,
+     "rerank_slot": 1,
+     "buggy": true,
+     "sus": 0.2886751345948129,
+     "entropy": 0.48583984375
+    },
+    {
+     "code": "final double[] prodHigh = new double[len];",
+     "sbfl_slot": 3,
+     "rerank_slot": 2,
+     "buggy": true,
+     "sus": 0.2886751345948129,
+     "entropy": 0.4189453125
+    },
+    {
+     "code": "double prodLowSum = 0;",
+     "sbfl_slot": 4,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.2886751345948129,
+     "entropy": 0.303466796875
+    }
+   ],
+   "outcome": "rerank_only"
+  },
+  {
+   "bug": "Closure-26",
+   "project": "Closure",
+   "k4": [
+    99,
+    99
+   ],
+   "source_sha256": "43c1ac7d2dcff365e6e9a409e04a25e86ff372d0ba1b732a42f100228f21189e",
+   "window": [
+    {
+     "code": "NodeTraversal",
+     "sbfl_slot": 1,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.7777777777777778,
+     "entropy": 1.99609375
+    },
+    {
+     "code": "}",
+     "sbfl_slot": 2,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.7777777777777778,
+     "entropy": 0.27099609375
+    },
+    {
+     "code": "boolean reportDependencies) {",
+     "sbfl_slot": 3,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.7378647873726218,
+     "entropy": 0.0156707763671875
+    },
+    {
+     "code": "this.compiler = compiler;",
+     "sbfl_slot": 4,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.7378647873726218,
+     "entropy": 0.0457763671875
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Closure-50",
+   "project": "Closure",
+   "k4": [
+    15,
+    15
+   ],
+   "source_sha256": "f5f81fc9c143f6e6086c939c1d57775bba99b0ba2f010e170c5bb9167514d3a1",
+   "window": [
+    {
+     "code": "Node emptyStringNode = Node.newString(\"\");",
+     "sbfl_slot": 1,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.8164965809277261,
+     "entropy": 0.498291015625
+    },
+    {
+     "code": "n.getParent().replaceChild(n, emptyStringNode);",
+     "sbfl_slot": 2,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.8164965809277261,
+     "entropy": 0.1766357421875
+    },
+    {
+     "code": "reportCodeChange();",
+     "sbfl_slot": 3,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.8164965809277261,
+     "entropy": 0.00423431396484375
+    },
+    {
+     "code": "return emptyStringNode;",
+     "sbfl_slot": 4,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.8164965809277261,
+     "entropy": 0.0214385986328125
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Closure-9",
+   "project": "Closure",
+   "k4": [
+    3,
+    3
+   ],
+   "source_sha256": "19147bc9cfbbfd41400083d283cffee7574565c1560e676035bc116c10a3c361",
+   "window": [
+    {
+     "code": "this(compiler, filenamePrefix, true);",
+     "sbfl_slot": 1,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.4472135954999579,
+     "entropy": 0.34765625
+    },
+    {
+     "code": "}",
+     "sbfl_slot": 2,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.4472135954999579,
+     "entropy": 0.011138916015625
+    },
+    {
+     "code": "filename = filename.substring(filenamePrefix.length());",
+     "sbfl_slot": 3,
+     "rerank_slot": 3,
+     "buggy": true,
+     "sus": 0.31622776601683794,
+     "entropy": 0.1473388671875
+    },
+    {
+     "code": "boolean reportDependencies) {",
+     "sbfl_slot": 4,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.31622776601683794,
+     "entropy": 0.0142822265625
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Closure-13",
+   "project": "Closure",
+   "k4": [
+    99,
+    99
+   ],
+   "source_sha256": "171c0a952b768bc5e6f846ea73e11504ae045a260a9e508c52e0fff6bfbdbd3a",
+   "window": [
+    {
+     "code": "return;",
+     "sbfl_slot": 1,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.22360679774997896,
+     "entropy": 0.16748046875
+    },
+    {
+     "code": "return false;",
+     "sbfl_slot": 2,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.22360679774997896,
+     "entropy": 3.41015625
+    },
+    {
+     "code": "somethingChanged = true;",
+     "sbfl_slot": 3,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.07035975447302918,
+     "entropy": 0.051788330078125
+    },
+    {
+     "code": "currentVersionOfNode = newVersionOfNode;",
+     "sbfl_slot": 4,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.07035975447302918,
+     "entropy": 0.10394287109375
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Mockito-13",
+   "project": "Mockito",
+   "k4": [
+    99,
+    99
+   ],
+   "source_sha256": "fb29f46f1a0b42251f5e82160cdad6134cd678088fb862d2bf402ff55db13d87",
+   "window": [
+    {
+     "code": "public MockHandler(MockSettingsImpl mockSettings) {",
+     "sbfl_slot": 1,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.07474350927519359,
+     "entropy": 0.146728515625
+    },
+    {
+     "code": "MatchersBinder matchersBinder = new MatchersBinder();",
+     "sbfl_slot": 2,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.07474350927519359,
+     "entropy": 0.1876220703125
+    },
+    {
+     "code": "MockingProgress mockingProgress = new ThreadSafeMockingProgress();",
+     "sbfl_slot": 3,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.07474350927519359,
+     "entropy": 0.28564453125
+    },
+    {
+     "code": "this.mockSettings = mockSettings;",
+     "sbfl_slot": 4,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.07474350927519359,
+     "entropy": 0.01190185546875
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Closure-32",
+   "project": "Closure",
+   "k4": [
+    9,
+    9
+   ],
+   "source_sha256": "c3529280d1378334dfcac80a0b4f922072f2b5db91e2ce9a83c57cc91d44e62f",
+   "window": [
+    {
+     "code": "ExtractionInfo preserveInfo =",
+     "sbfl_slot": 1,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.5773502691896258,
+     "entropy": 0.175048828125
+    },
+    {
+     "code": "String preserve = preserveInfo.string;",
+     "sbfl_slot": 2,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.5773502691896258,
+     "entropy": 0.037872314453125
+    },
+    {
+     "code": "if (preserve.length() > 0) {",
+     "sbfl_slot": 3,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.5773502691896258,
+     "entropy": 1.0849609375
+    },
+    {
+     "code": "if (fileLevelJsDocBuilder != null) {",
+     "sbfl_slot": 4,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.5773502691896258,
+     "entropy": 0.6962890625
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Lang-64",
+   "project": "Lang",
+   "k4": [
+    4,
+    1
+   ],
+   "source_sha256": "e700598527f871f719b6f58761766f006d522bfa5511b3baaf1d8be225ebffcf",
+   "window": [
+    {
+     "code": "super(name);",
+     "sbfl_slot": 1,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.5773502691896258,
+     "entropy": 0.10882568359375
+    },
+    {
+     "code": "iValue = value;",
+     "sbfl_slot": 2,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.5773502691896258,
+     "entropy": 0.07720947265625
+    },
+    {
+     "code": "}",
+     "sbfl_slot": 3,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.5773502691896258,
+     "entropy": 0.01473236083984375
+    },
+    {
+     "code": "return iValue - ((ValuedEnum) other).iValue;",
+     "sbfl_slot": 4,
+     "rerank_slot": 1,
+     "buggy": true,
+     "sus": 0.4472135954999579,
+     "entropy": 0.76513671875
+    }
+   ],
+   "outcome": "rerank_only"
+  },
+  {
+   "bug": "Chart-2",
+   "project": "Chart",
+   "k4": [
+    8,
+    8
+   ],
+   "source_sha256": "ad8566d92aa0f1ef65d3d8e0f0604cb7f10b3f6d020db6915b1897da64217800",
+   "window": [
+    {
+     "code": "return iterateDomainBounds(dataset, true);",
+     "sbfl_slot": 1,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.4082482904638631,
+     "entropy": 0.36328125
+    },
+    {
+     "code": "return null;",
+     "sbfl_slot": 2,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.4082482904638631,
+     "entropy": 1.1318359375
+    },
+    {
+     "code": "return iterateRangeBounds(dataset, true);",
+     "sbfl_slot": 3,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.31622776601683794,
+     "entropy": 0.359130859375
+    },
+    {
+     "code": "IntervalXYDataset ixyd = (IntervalXYDataset) dataset;",
+     "sbfl_slot": 4,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.25,
+     "entropy": 0.025054931640625
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Closure-27",
+   "project": "Closure",
+   "k4": [
+    3,
+    2
+   ],
+   "source_sha256": "1efa33212709fece3875cb3df862358a3e68c427c9176fc72e436310db25e9f2",
+   "window": [
+    {
+     "code": "Preconditions.checkState(tryBody.isBlock());",
+     "sbfl_slot": 1,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.6324555320336759,
+     "entropy": 0.085205078125
+    },
+    {
+     "code": "Preconditions.checkState(catchNode.isCatch());",
+     "sbfl_slot": 2,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.6324555320336759,
+     "entropy": 0.053924560546875
+    },
+    {
+     "code": "Node catchBody = block(catchNode).copyInformationFrom(catchNode);",
+     "sbfl_slot": 3,
+     "rerank_slot": 2,
+     "buggy": true,
+     "sus": 0.6324555320336759,
+     "entropy": 0.6279296875
+    },
+    {
+     "code": "Preconditions.checkState(expr.isName());",
+     "sbfl_slot": 4,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.6324555320336759,
+     "entropy": 1.0126953125
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Closure-24",
+   "project": "Closure",
+   "k4": [
+    99,
+    99
+   ],
+   "source_sha256": "6591654d52e3c1582b41cabca4a92d468892ec86fc94a39c35f77a482247b9d9",
+   "window": [
+    {
+     "code": "Node expressionWithScopeCall = scopeCall.getParent();",
+     "sbfl_slot": 1,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.16012815380508713,
+     "entropy": 0.306640625
+    },
+    {
+     "code": "Node scopeClosureBlock = scopeCall.getLastChild().getLastChild();",
+     "sbfl_slot": 2,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.16012815380508713,
+     "entropy": 0.607421875
+    },
+    {
+     "code": "scopeClosureBlock.detachFromParent();",
+     "sbfl_slot": 3,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.16012815380508713,
+     "entropy": 0.470458984375
+    },
+    {
+     "code": "expressionWithScopeCall.getParent().replaceChild(",
+     "sbfl_slot": 4,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.16012815380508713,
+     "entropy": 0.48388671875
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Time-25",
+   "project": "Time",
+   "k4": [
+    99,
+    99
+   ],
+   "source_sha256": "241d77596b1fe9073328ee29f32d63422a6eadf8498e63f7fe0aece1293baa0c",
+   "window": [
+    {
+     "code": "String name = cNameProvider.getShortName(locale, iID, nameKey);",
+     "sbfl_slot": 1,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.7701540462154054,
+     "entropy": 0.05029296875
+    },
+    {
+     "code": "if (name != null) {",
+     "sbfl_slot": 2,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.7701540462154054,
+     "entropy": 0.0025234222412109375
+    },
+    {
+     "code": "return printOffset(getOffset(instant));",
+     "sbfl_slot": 3,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.7701540462154054,
+     "entropy": 0.0245819091796875
+    },
+    {
+     "code": "if (locale == null) {",
+     "sbfl_slot": 4,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.7399400733959437,
+     "entropy": 0.00726318359375
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Time-3",
+   "project": "Time",
+   "k4": [
+    2,
+    2
+   ],
+   "source_sha256": "90a7b3883e423bf5855e8e5190a3790eb0645fc4a9403bb9f30a4553b6882b17",
+   "window": [
+    {
+     "code": "}",
+     "sbfl_slot": 1,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.44543540318737396,
+     "entropy": 0.00553131103515625
+    },
+    {
+     "code": "setMillis(getChronology().hours().add(getMillis(), hours));",
+     "sbfl_slot": 2,
+     "rerank_slot": 2,
+     "buggy": true,
+     "sus": 0.24543540318737397,
+     "entropy": 0.035491943359375
+    },
+    {
+     "code": "super(year, monthOfYear, dayOfMonth,",
+     "sbfl_slot": 3,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.20998026278290402,
+     "entropy": 0.0845947265625
+    },
+    {
+     "code": "}",
+     "sbfl_slot": 4,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.20998026278290402,
+     "entropy": 0.0267333984375
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Math-18",
+   "project": "Math",
+   "k4": [
+    99,
+    99
+   ],
+   "source_sha256": "986c16e3cf1d3043bac92684abea80edcb5a7c5a3482fad4da0ce85e296ce8ae",
+   "window": [
+    {
+     "code": "sigma = sigma * Math.exp(0.2+cs/damps);",
+     "sbfl_slot": 1,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 1.0,
+     "entropy": 0.3505859375
+    },
+    {
+     "code": "break generationLoop;",
+     "sbfl_slot": 2,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.7071067811865475,
+     "entropy": 0.12127685546875
+    },
+    {
+     "code": "lambda = 4 + (int) (3. * Math.log(dimension));",
+     "sbfl_slot": 3,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.7071067811865475,
+     "entropy": 2.666015625
+    },
+    {
+     "code": "negccov = negcovMax;",
+     "sbfl_slot": 4,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.7071067811865475,
+     "entropy": 0.059356689453125
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Closure-128",
+   "project": "Closure",
+   "k4": [
+    1,
+    2
+   ],
+   "source_sha256": "ea64a4aa71c594aff5106284c3eaed45dbad928e2ddd75bb9053b6486f5f277e",
+   "window": [
+    {
+     "code": "return len > 0 && s.charAt(0) != '0';",
+     "sbfl_slot": 1,
+     "rerank_slot": 2,
+     "buggy": true,
+     "sus": 0.1111111111111111,
+     "entropy": 1.47265625
+    },
+    {
+     "code": "add(\"[\");",
+     "sbfl_slot": 2,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.0875376219064817,
+     "entropy": 0.191650390625
+    },
+    {
+     "code": "addArrayList(first);",
+     "sbfl_slot": 3,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.0875376219064817,
+     "entropy": 2.07421875
+    },
+    {
+     "code": "add(\"]\");",
+     "sbfl_slot": 4,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.0875376219064817,
+     "entropy": 0.01071929931640625
+    }
+   ],
+   "outcome": "sbfl_only"
+  },
+  {
+   "bug": "Time-10",
+   "project": "Time",
+   "k4": [
+    7,
+    7
+   ],
+   "source_sha256": "ccc7d21eee01d7d1a61e2aff05b292503816d41b11de1a2db4c47f84f460ae41",
+   "window": [
+    {
+     "code": "if (start == null || end == null) {",
+     "sbfl_slot": 1,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.4082482904638631,
+     "entropy": 0.0272979736328125
+    },
+    {
+     "code": "if (start.size() != end.size()) {",
+     "sbfl_slot": 2,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.4082482904638631,
+     "entropy": 0.1307373046875
+    },
+    {
+     "code": "for (int i = 0, isize = start.size(); i < isize; i++) {",
+     "sbfl_slot": 3,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.4082482904638631,
+     "entropy": 1.2587890625
+    },
+    {
+     "code": "if (start.getFieldType(i) != end.getFieldType(i)) {",
+     "sbfl_slot": 4,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.4082482904638631,
+     "entropy": 0.462158203125
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Closure-119",
+   "project": "Closure",
+   "k4": [
+    99,
+    99
+   ],
+   "source_sha256": "f907f6495bc27441ad91988f01e35cb2750cfa9840f186c9b795390b689d9281",
+   "window": [
+    {
+     "code": "v = externsScope.getVar(name);",
+     "sbfl_slot": 1,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.12216944435630522,
+     "entropy": 0.10772705078125
+    },
+    {
+     "code": "return externsRoot != null;",
+     "sbfl_slot": 2,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.09284766908852593,
+     "entropy": 0.0275115966796875
+    },
+    {
+     "code": "return getOwnSlot(name);",
+     "sbfl_slot": 3,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.08873565094161139,
+     "entropy": 0.72900390625
+    },
+    {
+     "code": "ensureGenerated();",
+     "sbfl_slot": 4,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.08873565094161139,
+     "entropy": 0.09075927734375
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Lang-63",
+   "project": "Lang",
+   "k4": [
+    1,
+    1
+   ],
+   "source_sha256": "5ca3b16db49f14e79c3a58ad16c81115930b95a294beae60763867f0a04bd576",
+   "window": [
+    {
+     "code": "days += 31;",
+     "sbfl_slot": 1,
+     "rerank_slot": 2,
+     "buggy": true,
+     "sus": 1.0,
+     "entropy": 0.25732421875
+    },
+    {
+     "code": "months -= 1;",
+     "sbfl_slot": 2,
+     "rerank_slot": 1,
+     "buggy": true,
+     "sus": 1.0,
+     "entropy": 0.4619140625
+    },
+    {
+     "code": "months += 12;",
+     "sbfl_slot": 3,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 1.0,
+     "entropy": 0.024627685546875
+    },
+    {
+     "code": "years -= 1;",
+     "sbfl_slot": 4,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 1.0,
+     "entropy": 0.033935546875
+    }
+   ],
+   "outcome": "both"
+  },
+  {
+   "bug": "Time-19",
+   "project": "Time",
+   "k4": [
+    99,
+    99
+   ],
+   "source_sha256": "e796a209fd6753d8fc60aec534dd7fea03caa47cb60cffea01bb7a5ab38191db",
+   "window": [
+    {
+     "code": "String name = cNameProvider.getShortName(locale, iID, nameKey);",
+     "sbfl_slot": 1,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.7888106377466154,
+     "entropy": 0.05029296875
+    },
+    {
+     "code": "if (name != null) {",
+     "sbfl_slot": 2,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.7888106377466154,
+     "entropy": 0.0025234222412109375
+    },
+    {
+     "code": "return printOffset(getOffset(instant));",
+     "sbfl_slot": 3,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.7888106377466154,
+     "entropy": 0.0245819091796875
+    },
+    {
+     "code": "if (locale == null) {",
+     "sbfl_slot": 4,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.7637626158259734,
+     "entropy": 0.00726318359375
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Math-61",
+   "project": "Math",
+   "k4": [
+    1,
+    1
+   ],
+   "source_sha256": "d5a5f84a73369ed123f27e637a2279d3a3b6b10159e54a94c86bfff129c6f04a",
+   "window": [
+    {
+     "code": "throw MathRuntimeException.createIllegalArgumentException(LocalizedFormats.NOT_POSITIVE_POISSON_MEAN, p);",
+     "sbfl_slot": 1,
+     "rerank_slot": 1,
+     "buggy": true,
+     "sus": 1.0,
+     "entropy": 1.4150390625
+    },
+    {
+     "code": "this(p, DEFAULT_EPSILON, DEFAULT_MAX_ITERATIONS);",
+     "sbfl_slot": 2,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.2886751345948129,
+     "entropy": 0.316162109375
+    },
+    {
+     "code": "}",
+     "sbfl_slot": 3,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.2886751345948129,
+     "entropy": 0.0079498291015625
+    },
+    {
+     "code": "public PoissonDistributionImpl(double p, double epsilon, int maxIterations) {",
+     "sbfl_slot": 4,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.2886751345948129,
+     "entropy": 0.0026569366455078125
+    }
+   ],
+   "outcome": "both"
+  },
+  {
+   "bug": "Mockito-8",
+   "project": "Mockito",
+   "k4": [
+    20,
+    20
+   ],
+   "source_sha256": "f3af81909c29ce5d97eaa9ac9ee71f60e7ef6ae071f554ef6cb5748a4d13caee",
+   "window": [
+    {
+     "code": "TypeVariable typeVariable = (TypeVariable) type;",
+     "sbfl_slot": 1,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.3333333333333333,
+     "entropy": 0.1650390625
+    },
+    {
+     "code": "return getActualTypeArgumentFor(typeVariable);",
+     "sbfl_slot": 2,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.3333333333333333,
+     "entropy": 0.2218017578125
+    },
+    {
+     "code": "if (genericReturnType instanceof TypeVariable) {",
+     "sbfl_slot": 3,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.2773500981126146,
+     "entropy": 0.03546142578125
+    },
+    {
+     "code": "return new TypeVariableReturnType(this, method.getTypeParameters(), (TypeVariable) genericReturnType);",
+     "sbfl_slot": 4,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.2773500981126146,
+     "entropy": 0.2347412109375
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Closure-116",
+   "project": "Closure",
+   "k4": [
+    3,
+    1
+   ],
+   "source_sha256": "a7e03b200c80f71657f2901c63575b10532e355fa019345ca2d1e383e3ccf40c",
+   "window": [
+    {
+     "code": "cArg = cArg.getNext();",
+     "sbfl_slot": 1,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.3746343246326776,
+     "entropy": 0.1722412109375
+    },
+    {
+     "code": "fnParam = fnParam.getNext();",
+     "sbfl_slot": 2,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.3713906763541037,
+     "entropy": 0.00876617431640625
+    },
+    {
+     "code": "if (NodeUtil.mayEffectMutableState(cArg, compiler)",
+     "sbfl_slot": 3,
+     "rerank_slot": 1,
+     "buggy": true,
+     "sus": 0.3508232077228117,
+     "entropy": 1.2421875
+    },
+    {
+     "code": "if (cArg != null) {",
+     "sbfl_slot": 4,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.34554737023254406,
+     "entropy": 0.80859375
+    }
+   ],
+   "outcome": "rerank_only"
+  },
+  {
+   "bug": "Closure-112",
+   "project": "Closure",
+   "k4": [
+    99,
+    99
+   ],
+   "source_sha256": "14f11aa7dd1b024c40dca9593193a6fae79b3b9ea3cff7a657007ea35231106c",
+   "window": [
+    {
+     "code": "Node obj = callTarget.getFirstChild();",
+     "sbfl_slot": 1,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.3333333333333333,
+     "entropy": 0.41845703125
+    },
+    {
+     "code": "maybeResolveTemplatedType(",
+     "sbfl_slot": 2,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.3333333333333333,
+     "entropy": 0.2266845703125
+    },
+    {
+     "code": "JSType join = previous.getLeastSupertype(resolved);",
+     "sbfl_slot": 3,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.31622776601683794,
+     "entropy": 0.58154296875
+    },
+    {
+     "code": "map.put(template, join);",
+     "sbfl_slot": 4,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.31622776601683794,
+     "entropy": 0.389404296875
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Closure-131",
+   "project": "Closure",
+   "k4": [
+    10,
+    10
+   ],
+   "source_sha256": "e048da3a99b3cb9ca7712e9aba95812b55d10175649cec3338b73d75bc54d1d1",
+   "window": [
+    {
+     "code": "return false;",
+     "sbfl_slot": 1,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.30151134457776363,
+     "entropy": 0.10205078125
+    },
+    {
+     "code": "case 'e': X=\"default\";id=true; break partial;",
+     "sbfl_slot": 2,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.2886751345948129,
+     "entropy": 0.3505859375
+    },
+    {
+     "code": "return false;",
+     "sbfl_slot": 3,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.2886751345948129,
+     "entropy": 0.033477783203125
+    },
+    {
+     "code": "case 2: c=s.charAt(1);",
+     "sbfl_slot": 4,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.22941573387056174,
+     "entropy": 1.146484375
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Math-77",
+   "project": "Math",
+   "k4": [
+    7,
+    7
+   ],
+   "source_sha256": "2e1d2b8ec644bf6781b1a34258e17fdaabdffdf81b85678783c86ee967982778",
+   "window": [
+    {
+     "code": "double sum = 0;",
+     "sbfl_slot": 1,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.7071067811865475,
+     "entropy": 0.02618408203125
+    },
+    {
+     "code": "for (double a : data) {",
+     "sbfl_slot": 2,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.7071067811865475,
+     "entropy": 0.003936767578125
+    },
+    {
+     "code": "sum += Math.abs(a);",
+     "sbfl_slot": 3,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.7071067811865475,
+     "entropy": 0.27294921875
+    },
+    {
+     "code": "return sum;",
+     "sbfl_slot": 4,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.7071067811865475,
+     "entropy": 0.254638671875
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Closure-17",
+   "project": "Closure",
+   "k4": [
+    99,
+    99
+   ],
+   "source_sha256": "84f9f5435170b1aa43b149f8ea73ed7f8dc8497ae78bfc9107216136450d4ad1",
+   "window": [
+    {
+     "code": "NodeTraversal.traverse(compiler, functionNode.getLastChild(),",
+     "sbfl_slot": 1,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.018193851153474074,
+     "entropy": 1.1162109375
+    },
+    {
+     "code": "JSType type = functionNode.getJSType();",
+     "sbfl_slot": 2,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.01250977708401336,
+     "entropy": 0.361083984375
+    },
+    {
+     "code": "if (type != null && type.isFunctionType()) {",
+     "sbfl_slot": 3,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.01250977708401336,
+     "entropy": 0.30224609375
+    },
+    {
+     "code": "FunctionType fnType = type.toMaybeFunctionType();",
+     "sbfl_slot": 4,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.01250977708401336,
+     "entropy": 0.2186279296875
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Closure-25",
+   "project": "Closure",
+   "k4": [
+    1,
+    1
+   ],
+   "source_sha256": "4194fedd40cae601b298da16b3d13aeca8cde1a1ff3c6c11e03b7d64462288bc",
+   "window": [
+    {
+     "code": "scope = traverse(arg, scope);",
+     "sbfl_slot": 1,
+     "rerank_slot": 4,
+     "buggy": true,
+     "sus": 0.125,
+     "entropy": 0.126708984375
+    },
+    {
+     "code": "type = ct.getInstanceType();",
+     "sbfl_slot": 2,
+     "rerank_slot": 2,
+     "buggy": true,
+     "sus": 0.045083481733371615,
+     "entropy": 0.456787109375
+    },
+    {
+     "code": "FunctionType ct = constructorType.toMaybeFunctionType();",
+     "sbfl_slot": 3,
+     "rerank_slot": 3,
+     "buggy": true,
+     "sus": 0.04372694694466261,
+     "entropy": 0.316650390625
+    },
+    {
+     "code": "if (ct == null && constructorType instanceof FunctionType) {",
+     "sbfl_slot": 4,
+     "rerank_slot": 1,
+     "buggy": true,
+     "sus": 0.04372694694466261,
+     "entropy": 0.970703125
+    }
+   ],
+   "outcome": "both"
+  },
+  {
+   "bug": "Closure-109",
+   "project": "Closure",
+   "k4": [
+    4,
+    1
+   ],
+   "source_sha256": "c6d730c62ea354ad2748bbe7d39c553a8a022669ac8772adbd71a0d655e1995b",
+   "window": [
+    {
+     "code": "return reportGenericTypeSyntaxWarning();",
+     "sbfl_slot": 1,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.7071067811865475,
+     "entropy": 0.473876953125
+    },
+    {
+     "code": "return reportTypeSyntaxWarning(\"msg.jsdoc.type.syntax\");",
+     "sbfl_slot": 2,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.2886751345948129,
+     "entropy": 1.8251953125
+    },
+    {
+     "code": "parser.addTypeWarning(warning, stream.getLineno(), stream.getCharno());",
+     "sbfl_slot": 3,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.14586499149789456,
+     "entropy": 0.9228515625
+    },
+    {
+     "code": "return parseTypeName(token);",
+     "sbfl_slot": 4,
+     "rerank_slot": 1,
+     "buggy": true,
+     "sus": 0.10153461651336192,
+     "entropy": 3.875
+    }
+   ],
+   "outcome": "rerank_only"
+  },
+  {
+   "bug": "Closure-60",
+   "project": "Closure",
+   "k4": [
+    2,
+    2
+   ],
+   "source_sha256": "46e64fdc6c392930381d69c34224d6387c247b424b57bd13e01cad45ea75cd62",
+   "window": [
+    {
+     "code": "return TernaryValue.forBoolean(n.getString().length() > 0);",
+     "sbfl_slot": 1,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.1889822365046136,
+     "entropy": 0.473876953125
+    },
+    {
+     "code": "return TernaryValue.FALSE;",
+     "sbfl_slot": 2,
+     "rerank_slot": 2,
+     "buggy": true,
+     "sus": 0.1886751345948129,
+     "entropy": 1.2822265625
+    },
+    {
+     "code": "if (!mayHaveSideEffects(n)) {",
+     "sbfl_slot": 3,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.17677669529663687,
+     "entropy": 1.3486328125
+    },
+    {
+     "code": "return TernaryValue.TRUE;",
+     "sbfl_slot": 4,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.17677669529663687,
+     "entropy": 0.250732421875
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Closure-129",
+   "project": "Closure",
+   "k4": [
+    99,
+    99
+   ],
+   "source_sha256": "5b369add78de1ed07de6167169dea3b5dc2d252a9e8e0474d188ea59f39d2957",
+   "window": [
+    {
+     "code": "this(compiler, false);",
+     "sbfl_slot": 1,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.021179343552183937,
+     "entropy": 0.4951171875
+    },
+    {
+     "code": "}",
+     "sbfl_slot": 2,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.021179343552183937,
+     "entropy": 0.0082550048828125
+    },
+    {
+     "code": "PrepareAst(AbstractCompiler compiler, boolean checkOnly) {",
+     "sbfl_slot": 3,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.021179343552183937,
+     "entropy": 0.007228851318359375
+    },
+    {
+     "code": "this.compiler = compiler;",
+     "sbfl_slot": 4,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.021179343552183937,
+     "entropy": 0.021087646484375
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Mockito-17",
+   "project": "Mockito",
+   "k4": [
+    1,
+    1
+   ],
+   "source_sha256": "aa8f451e73b0f21af1851fae1e7be7990f2c5475ea5752121e978f4807f13a43",
+   "window": [
+    {
+     "code": "return this.extraInterfaces(java.io.Serializable.class);",
+     "sbfl_slot": 1,
+     "rerank_slot": 1,
+     "buggy": true,
+     "sus": 0.2581988897471611,
+     "entropy": 1.63671875
+    },
+    {
+     "code": "this.extraInterfaces = extraInterfaces;",
+     "sbfl_slot": 2,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.23570226039551587,
+     "entropy": 0.1072998046875
+    },
+    {
+     "code": "return this;",
+     "sbfl_slot": 3,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.23570226039551587,
+     "entropy": 0.028900146484375
+    },
+    {
+     "code": "for (Class<?> i : extraInterfaces) {",
+     "sbfl_slot": 4,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.21442250696755896,
+     "entropy": 0.283447265625
+    }
+   ],
+   "outcome": "both"
+  },
+  {
+   "bug": "Chart-11",
+   "project": "Chart",
+   "k4": [
+    5,
+    5
+   ],
+   "source_sha256": "20829c33448dc94f60abca484e76d4350a09544df8700c9b23ac4b344d2b3bca",
+   "window": [
+    {
+     "code": "if (p1 == null) {",
+     "sbfl_slot": 1,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.25,
+     "entropy": 0.0030727386474609375
+    },
+    {
+     "code": "if (p2 == null) {",
+     "sbfl_slot": 2,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.25,
+     "entropy": 0.0012121200561523438
+    },
+    {
+     "code": "if (p1.getWindingRule() != p2.getWindingRule()) {",
+     "sbfl_slot": 3,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.25,
+     "entropy": 0.1824951171875
+    },
+    {
+     "code": "PathIterator iterator1 = p1.getPathIterator(null);",
+     "sbfl_slot": 4,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.25,
+     "entropy": 0.2269287109375
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Lang-32",
+   "project": "Lang",
+   "k4": [
+    4,
+    2
+   ],
+   "source_sha256": "5113ade0435a41d928010f5924b577abbc450e40cc9ac2afc2b07b12c45cfc02",
+   "window": [
+    {
+     "code": "return;",
+     "sbfl_slot": 1,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 1.0,
+     "entropy": 0.677734375
+    },
+    {
+     "code": "return reflectionHashCode(17, 37, object, false, null, null);",
+     "sbfl_slot": 2,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.5,
+     "entropy": 0.1192626953125
+    },
+    {
+     "code": "return REGISTRY.get();",
+     "sbfl_slot": 3,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.35355339059327373,
+     "entropy": 0.03692626953125
+    },
+    {
+     "code": "return getRegistry().contains(new IDKey(value));",
+     "sbfl_slot": 4,
+     "rerank_slot": 2,
+     "buggy": true,
+     "sus": 0.35355339059327373,
+     "entropy": 0.485107421875
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Closure-68",
+   "project": "Closure",
+   "k4": [
+    3,
+    3
+   ],
+   "source_sha256": "aeea383622919fbaf72197be0271db206bd29537977df4d1ab8dd2a34b8ceebb",
+   "window": [
+    {
+     "code": "jsdocBuilder.build(null);",
+     "sbfl_slot": 1,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.7071067811865475,
+     "entropy": 1.958984375
+    },
+    {
+     "code": "parser.addParserWarning(\"msg.unexpected.eof\",",
+     "sbfl_slot": 2,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.7071067811865475,
+     "entropy": 1.0390625
+    },
+    {
+     "code": "return reportTypeSyntaxWarning(\"msg.jsdoc.missing.lp\");",
+     "sbfl_slot": 3,
+     "rerank_slot": 3,
+     "buggy": true,
+     "sus": 0.7071067811865475,
+     "entropy": 0.40234375
+    },
+    {
+     "code": "parser.addTypeWarning(warning, stream.getLineno(), stream.getCharno());",
+     "sbfl_slot": 4,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.1543033499620919,
+     "entropy": 0.91845703125
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Closure-125",
+   "project": "Closure",
+   "k4": [
+    20,
+    20
+   ],
+   "source_sha256": "f6a830ac47a92f21ec8a99f383ccb38b26443174b5cabd337e05e9963f780c61",
+   "window": [
+    {
+     "code": "if (!leftTypeRestricted.canTestForShallowEqualityWith(",
+     "sbfl_slot": 1,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.1543033499620919,
+     "entropy": 1.4521484375
+    },
+    {
+     "code": "} else if (right.isTypeOf() && left.isString()) {",
+     "sbfl_slot": 2,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.05688801239885743,
+     "entropy": 1.1943359375
+    },
+    {
+     "code": "left = n.getFirstChild();",
+     "sbfl_slot": 3,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.04950737714883372,
+     "entropy": 0.09136962890625
+    },
+    {
+     "code": "right = n.getLastChild();",
+     "sbfl_slot": 4,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.04950737714883372,
+     "entropy": 0.1456298828125
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Time-27",
+   "project": "Time",
+   "k4": [
+    99,
+    99
+   ],
+   "source_sha256": "5b204e7f31cb6fc8747e7fb2e1ca3237b379c64d32cf9dbd2a6efe041fe20894",
+   "window": [
+    {
+     "code": "if (formatter == null) {",
+     "sbfl_slot": 1,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.7071067811865475,
+     "entropy": 0.0177764892578125
+    },
+    {
+     "code": "clearPrefix();",
+     "sbfl_slot": 2,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.7071067811865475,
+     "entropy": 0.196044921875
+    },
+    {
+     "code": "append0(formatter.getPrinter(), formatter.getParser());",
+     "sbfl_slot": 3,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.7071067811865475,
+     "entropy": 0.496826171875
+    },
+    {
+     "code": "return this;",
+     "sbfl_slot": 4,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.7071067811865475,
+     "entropy": 0.0360107421875
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Math-38",
+   "project": "Math",
+   "k4": [
+    5,
+    5
+   ],
+   "source_sha256": "cabe0f4fc08f7cb42f383c9ce933809ee5c3ff1f6769fb77cdb727d7937f262f",
+   "window": [
+    {
+     "code": "final int tmp1 = (nfm - np) / n;",
+     "sbfl_slot": 1,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 1.0,
+     "entropy": 1.302734375
+    },
+    {
+     "code": "jpt = nfm - tmp1 * n - n;",
+     "sbfl_slot": 2,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 1.0,
+     "entropy": 2.240234375
+    },
+    {
+     "code": "ipt = jpt + tmp1;",
+     "sbfl_slot": 3,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 1.0,
+     "entropy": 0.61376953125
+    },
+    {
+     "code": "if (ipt > n) {",
+     "sbfl_slot": 4,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 1.0,
+     "entropy": 0.74560546875
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Chart-24",
+   "project": "Chart",
+   "k4": [
+    3,
+    2
+   ],
+   "source_sha256": "8ad4376eb60580ed609946f4eacb390cc227d1652ed0c317c93e66233c80b10d",
+   "window": [
+    {
+     "code": "double v = Math.max(value, this.lowerBound);",
+     "sbfl_slot": 1,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 1.0,
+     "entropy": 0.431640625
+    },
+    {
+     "code": "v = Math.min(v, this.upperBound);",
+     "sbfl_slot": 2,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 1.0,
+     "entropy": 0.272216796875
+    },
+    {
+     "code": "int g = (int) ((value - this.lowerBound) / (this.upperBound",
+     "sbfl_slot": 3,
+     "rerank_slot": 2,
+     "buggy": true,
+     "sus": 1.0,
+     "entropy": 0.62255859375
+    },
+    {
+     "code": "return new Color(g, g, g);",
+     "sbfl_slot": 4,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 1.0,
+     "entropy": 0.72802734375
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Closure-55",
+   "project": "Closure",
+   "k4": [
+    99,
+    99
+   ],
+   "source_sha256": "2e490b6a5151070e7b63d6cad31e729c2513f782eb9ce05fbd72de7c1f120406",
+   "window": [
+    {
+     "code": "for (Reduction reduction : reductions) {",
+     "sbfl_slot": 1,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.3333333333333333,
+     "entropy": 0.188232421875
+    },
+    {
+     "code": "reduction.apply();",
+     "sbfl_slot": 2,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.3333333333333333,
+     "entropy": 0.07080078125
+    },
+    {
+     "code": "}",
+     "sbfl_slot": 3,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.3333333333333333,
+     "entropy": 0.1583251953125
+    },
+    {
+     "code": "Node addingRoot = compiler.getNodeForCodeInsertion(null);",
+     "sbfl_slot": 4,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.3333333333333333,
+     "entropy": 0.6611328125
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Lang-18",
+   "project": "Lang",
+   "k4": [
+    15,
+    15
+   ],
+   "source_sha256": "78b027643674703d023fe7e0642114a774bb8d4f3fd858341f28b4f5e4fd0948",
+   "window": [
+    {
+     "code": "rule = new TextField(Calendar.ERA, ERAs);",
+     "sbfl_slot": 1,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 1.0,
+     "entropy": 0.380615234375
+    },
+    {
+     "code": "break;",
+     "sbfl_slot": 2,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 1.0,
+     "entropy": 0.01239013671875
+    },
+    {
+     "code": "rule = new TimeZoneNameRule(mTimeZone, mLocale, TimeZone.LONG);",
+     "sbfl_slot": 3,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 1.0,
+     "entropy": 0.35595703125
+    },
+    {
+     "code": "return format(new Date(millis));",
+     "sbfl_slot": 4,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 1.0,
+     "entropy": 0.485107421875
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Closure-64",
+   "project": "Closure",
+   "k4": [
+    99,
+    99
+   ],
+   "source_sha256": "e256dc6af8852f61067ee0e5e76fe1d5aebb3a7f51648f025843a94d05e6b7de",
+   "window": [
+    {
+     "code": "mode = Config.LanguageMode.ECMASCRIPT5_STRICT;",
+     "sbfl_slot": 1,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.3333333333333333,
+     "entropy": 0.020965576171875
+    },
+    {
+     "code": "break;",
+     "sbfl_slot": 2,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.3333333333333333,
+     "entropy": 0.00421905517578125
+    },
+    {
+     "code": "CompilerInput input = new CompilerInput(",
+     "sbfl_slot": 3,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.19518001458970666,
+     "entropy": 0.418212890625
+    },
+    {
+     "code": "inputsByName.put(input.getName(), input);",
+     "sbfl_slot": 4,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.19518001458970666,
+     "entropy": 0.31591796875
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Time-18",
+   "project": "Time",
+   "k4": [
+    2,
+    2
+   ],
+   "source_sha256": "9b15556efa566e72b0568c58597e9638e14e101f317784827759228d4ff394af",
+   "window": [
+    {
+     "code": "if ((base = getBase()) != null) {",
+     "sbfl_slot": 1,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.055641488407465724,
+     "entropy": 0.002407073974609375
+    },
+    {
+     "code": "instant = iGregorianChronology.getDateTimeMillis",
+     "sbfl_slot": 2,
+     "rerank_slot": 2,
+     "buggy": true,
+     "sus": 0.055641488407465724,
+     "entropy": 0.5244140625
+    },
+    {
+     "code": "return getInstance(DateTimeZone.UTC, DEFAULT_CUTOVER, 4);",
+     "sbfl_slot": 3,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.04159451654038515,
+     "entropy": 0.1273193359375
+    },
+    {
+     "code": "for (int i=chronos.size(); --i>=0; ) {",
+     "sbfl_slot": 4,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.02528608687120868,
+     "entropy": 0.98974609375
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Lang-60",
+   "project": "Lang",
+   "k4": [
+    10,
+    10
+   ],
+   "source_sha256": "9dd4cde1292e6b5cabde37ddb2e634fdc3520a33094d78e51eb84780f5a74889",
+   "window": [
+    {
+     "code": "char[] thisBuf = buffer;",
+     "sbfl_slot": 1,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.7071067811865475,
+     "entropy": 0.98388671875
+    },
+    {
+     "code": "if (thisBuf[i] == ch) {",
+     "sbfl_slot": 2,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.7071067811865475,
+     "entropy": 0.039825439453125
+    },
+    {
+     "code": "return true;",
+     "sbfl_slot": 3,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.7071067811865475,
+     "entropy": 0.004474639892578125
+    },
+    {
+     "code": "int len = (str == null ? 0 : str.length());",
+     "sbfl_slot": 4,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.5773502691896258,
+     "entropy": 0.01180267333984375
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Math-60",
+   "project": "Math",
+   "k4": [
+    2,
+    1
+   ],
+   "source_sha256": "f9936e7a4d7f9b1a5c56ffc45b975109ea7c4196573ccc136aea866c50d0d42b",
+   "window": [
+    {
+     "code": "final double dev = x - mean;",
+     "sbfl_slot": 1,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.35355339059327373,
+     "entropy": 0.58740234375
+    },
+    {
+     "code": "return 0.5 * (1.0 + Erf.erf((dev) /",
+     "sbfl_slot": 2,
+     "rerank_slot": 1,
+     "buggy": true,
+     "sus": 0.35355339059327373,
+     "entropy": 2.2109375
+    },
+    {
+     "code": "this(mean, sd, DEFAULT_INVERSE_ABSOLUTE_ACCURACY);",
+     "sbfl_slot": 3,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.19611613513818404,
+     "entropy": 0.07025146484375
+    },
+    {
+     "code": "}",
+     "sbfl_slot": 4,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.19611613513818404,
+     "entropy": 0.0109100341796875
+    }
+   ],
+   "outcome": "rerank_only"
+  },
+  {
+   "bug": "Closure-36",
+   "project": "Closure",
+   "k4": [
+    99,
+    99
+   ],
+   "source_sha256": "a60a8aae249da6a4db5f300e989c65e3bda12146d0352acc0f97fcd68f32507e",
+   "window": [
+    {
+     "code": "return Predicates.<Var>alwaysTrue();",
+     "sbfl_slot": 1,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.08111071056538127,
+     "entropy": 0.8486328125
+    },
+    {
+     "code": "boolean inlineAllStrings) {",
+     "sbfl_slot": 2,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.06537204504606134,
+     "entropy": 0.005023956298828125
+    },
+    {
+     "code": "private final IdentifyConstants identifyConstants = new IdentifyConstants();",
+     "sbfl_slot": 3,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.06537204504606134,
+     "entropy": 0.955078125
+    },
+    {
+     "code": "this.compiler = compiler;",
+     "sbfl_slot": 4,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.06537204504606134,
+     "entropy": 0.005718231201171875
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Mockito-24",
+   "project": "Mockito",
+   "k4": [
+    1,
+    1
+   ],
+   "source_sha256": "0100137786b678cbb871c6740849f1659324bd15ea4507a53db570cb160efcd6",
+   "window": [
+    {
+     "code": "return 1;",
+     "sbfl_slot": 1,
+     "rerank_slot": 1,
+     "buggy": true,
+     "sus": 0.2886751345948129,
+     "entropy": 1.244140625
+    },
+    {
+     "code": "} else if (methodsGuru.isCompareToMethod(invocation.getMethod())) {",
+     "sbfl_slot": 2,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.0716335318826566,
+     "entropy": 0.53515625
+    },
+    {
+     "code": "if (methodsGuru.isToString(invocation.getMethod())) {",
+     "sbfl_slot": 3,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.07111001549857178,
+     "entropy": 0.1971435546875
+    },
+    {
+     "code": "return Primitives.defaultValueForPrimitiveOrWrapper(type);",
+     "sbfl_slot": 4,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.06967330142916177,
+     "entropy": 1.1025390625
+    }
+   ],
+   "outcome": "both"
+  },
+  {
+   "bug": "Closure-35",
+   "project": "Closure",
+   "k4": [
+    1,
+    2
+   ],
+   "source_sha256": "5c5f1a56800786ff797a878d04fb9985438c7daf0b583e9b00ea36126ffc965e",
+   "window": [
+    {
+     "code": "ObjectType objType = ObjectType.cast(type.restrictByNotNullOrUndefined());",
+     "sbfl_slot": 1,
+     "rerank_slot": 3,
+     "buggy": true,
+     "sus": 0.2886751345948129,
+     "entropy": 0.0797119140625
+    },
+    {
+     "code": "if (objType != null) {",
+     "sbfl_slot": 2,
+     "rerank_slot": 2,
+     "buggy": true,
+     "sus": 0.2886751345948129,
+     "entropy": 0.2998046875
+    },
+    {
+     "code": "var.setType(oldType == null ?",
+     "sbfl_slot": 3,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.10425720702853739,
+     "entropy": 1.001953125
+    },
+    {
+     "code": "String qKeyName = qObjName + \".\" + memberName;",
+     "sbfl_slot": 4,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.09245003270420485,
+     "entropy": 0.2110595703125
+    }
+   ],
+   "outcome": "sbfl_only"
+  },
+  {
+   "bug": "Mockito-32",
+   "project": "Mockito",
+   "k4": [
+    2,
+    2
+   ],
+   "source_sha256": "6f5723e3cf3744b59219098e1ab5013229d52cc43d6b57eb38d630be176d86e7",
+   "window": [
+    {
+     "code": "if (new MockUtil().isMock(instance)) {",
+     "sbfl_slot": 1,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.12909944487358055,
+     "entropy": 1.7626953125
+    },
+    {
+     "code": "field.set(testClass, Mockito.spy(instance));",
+     "sbfl_slot": 2,
+     "rerank_slot": 2,
+     "buggy": true,
+     "sus": 0.12909944487358055,
+     "entropy": 0.50830078125
+    },
+    {
+     "code": "field.setAccessible(wasAccessible);",
+     "sbfl_slot": 3,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.12909944487358055,
+     "entropy": 0.0498046875
+    },
+    {
+     "code": "}",
+     "sbfl_slot": 4,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.12909944487358055,
+     "entropy": 0.1136474609375
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Chart-14",
+   "project": "Chart",
+   "k4": [
+    6,
+    6
+   ],
+   "source_sha256": "d0c52bd59a1ffa989e12545088af0b38fac071cd009018c8ee6891ed77f10bce",
+   "window": [
+    {
+     "code": "return removeDomainMarker(marker, Layer.FOREGROUND);",
+     "sbfl_slot": 1,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.5,
+     "entropy": 0.32275390625
+    },
+    {
+     "code": "return removeDomainMarker(0, marker, layer);",
+     "sbfl_slot": 2,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.5,
+     "entropy": 1.044921875
+    },
+    {
+     "code": "return removeDomainMarker(index, marker, layer, true);",
+     "sbfl_slot": 3,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.5,
+     "entropy": 0.587890625
+    },
+    {
+     "code": "if (layer == Layer.FOREGROUND) {",
+     "sbfl_slot": 4,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.5,
+     "entropy": 0.31689453125
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Math-53",
+   "project": "Math",
+   "k4": [
+    1,
+    1
+   ],
+   "source_sha256": "076443c956170601f4275308a2f84756091427ecfabaf6342abeab68b55fb76f",
+   "window": [
+    {
+     "code": "MathUtils.checkNotNull(rhs);",
+     "sbfl_slot": 1,
+     "rerank_slot": 1,
+     "buggy": true,
+     "sus": 0.22360679774997896,
+     "entropy": 2.1640625
+    },
+    {
+     "code": "return createComplex(real + rhs.getReal(),",
+     "sbfl_slot": 2,
+     "rerank_slot": 2,
+     "buggy": true,
+     "sus": 0.22360679774997896,
+     "entropy": 0.30908203125
+    },
+    {
+     "code": "return isNaN;",
+     "sbfl_slot": 3,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.20412414523193154,
+     "entropy": 0.1341552734375
+    },
+    {
+     "code": "return new Complex(realPart, imaginaryPart);",
+     "sbfl_slot": 4,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.11952286093343936,
+     "entropy": 0.052642822265625
+    }
+   ],
+   "outcome": "both"
+  },
+  {
+   "bug": "Time-24",
+   "project": "Time",
+   "k4": [
+    99,
+    99
+   ],
+   "source_sha256": "8fd9da4cb52633428035b5ebcc609208a285b12ad52d3df5ae5bdb506e9f583d",
+   "window": [
+    {
+     "code": "return iOffset;",
+     "sbfl_slot": 1,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.23294541397390262,
+     "entropy": 0.048065185546875
+    },
+    {
+     "code": "return iZone;",
+     "sbfl_slot": 2,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.23028309323591914,
+     "entropy": 0.019195556640625
+    },
+    {
+     "code": "if (b == null || !b.isSupported()) {",
+     "sbfl_slot": 3,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.1114062274638653,
+     "entropy": 0.203125
+    },
+    {
+     "code": "return -1;",
+     "sbfl_slot": 4,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.1114062274638653,
+     "entropy": 0.297607421875
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Closure-108",
+   "project": "Closure",
+   "k4": [
+    99,
+    99
+   ],
+   "source_sha256": "0aeb07db5b2bbfe29da427a66a405830a0b19ecda6503423fef5ec09c1b8ada8",
+   "window": [
+    {
+     "code": "aliasUsage.applyAlias();",
+     "sbfl_slot": 1,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.14744195615489714,
+     "entropy": 1.2470703125
+    },
+    {
+     "code": "List<AliasUsage> newQueue = Lists.newArrayList();",
+     "sbfl_slot": 2,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.14586499149789456,
+     "entropy": 0.057830810546875
+    },
+    {
+     "code": "for (AliasUsage aliasUsage : aliasWorkQueue) {",
+     "sbfl_slot": 3,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.14586499149789456,
+     "entropy": 0.0242919921875
+    },
+    {
+     "code": "if (aliasUsage.referencesOtherAlias()) {",
+     "sbfl_slot": 4,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.14586499149789456,
+     "entropy": 1.6865234375
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Closure-113",
+   "project": "Closure",
+   "k4": [
+    12,
+    12
+   ],
+   "source_sha256": "dae1fede4ebf7b9b6a2891ed473d3847b47ef78a7ccce1bf40f4ea56477e1041",
+   "window": [
+    {
+     "code": "error = MISSING_PROVIDE_ERROR;",
+     "sbfl_slot": 1,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.4472135954999579,
+     "entropy": 0.37890625
+    },
+    {
+     "code": "ProvidedName expectedName = providedNames.get(r.namespace);",
+     "sbfl_slot": 2,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.3779644730092272,
+     "entropy": 0.294189453125
+    },
+    {
+     "code": "if (expectedName != null && expectedName.firstNode != null) {",
+     "sbfl_slot": 3,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.3779644730092272,
+     "entropy": 1.560546875
+    },
+    {
+     "code": "compiler.report(JSError.make(",
+     "sbfl_slot": 4,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.3779644730092272,
+     "entropy": 0.1934814453125
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Closure-123",
+   "project": "Closure",
+   "k4": [
+    99,
+    99
+   ],
+   "source_sha256": "78e42e09578bb7ddd6951cc2eddc308af7c9c55bb3328776a11c13222176e250",
+   "window": [
+    {
+     "code": "Preconditions.checkState(childCount == 1);",
+     "sbfl_slot": 1,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.18257418583505536,
+     "entropy": 0.05810546875
+    },
+    {
+     "code": "if (n.getFirstChild().isNumber()) {",
+     "sbfl_slot": 2,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.18257418583505536,
+     "entropy": 0.63134765625
+    },
+    {
+     "code": "cc.addOp(NodeUtil.opToStrNoFail(type), false);",
+     "sbfl_slot": 3,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.18257418583505536,
+     "entropy": 0.136962890625
+    },
+    {
+     "code": "addExpr(first, NodeUtil.precedence(type), Context.OTHER);",
+     "sbfl_slot": 4,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.18257418583505536,
+     "entropy": 0.06048583984375
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Mockito-29",
+   "project": "Mockito",
+   "k4": [
+    5,
+    5
+   ],
+   "source_sha256": "303a59e6ba423215c2581f66cbf39e5607142744a5671519085acfb9bb1a7ac3",
+   "window": [
+    {
+     "code": "} else if (wanted instanceof Character) {",
+     "sbfl_slot": 1,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.5773502691896258,
+     "entropy": 1.333984375
+    },
+    {
+     "code": "return wanted == actual;",
+     "sbfl_slot": 2,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.4472135954999579,
+     "entropy": 0.64599609375
+    },
+    {
+     "code": "description.appendText(\"same(\");",
+     "sbfl_slot": 3,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.4472135954999579,
+     "entropy": 0.52783203125
+    },
+    {
+     "code": "appendQuoting(description);",
+     "sbfl_slot": 4,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.4472135954999579,
+     "entropy": 0.051910400390625
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Time-7",
+   "project": "Time",
+   "k4": [
+    99,
+    99
+   ],
+   "source_sha256": "37abb33416fecfe5f961813718de19661f43998840a4a1d87b0b87cd6ed759e2",
+   "window": [
+    {
+     "code": "return (iPrinter != null);",
+     "sbfl_slot": 1,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.34752402342845795,
+     "entropy": 0.004581451416015625
+    },
+    {
+     "code": "return (iParser != null);",
+     "sbfl_slot": 2,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.34752402342845795,
+     "entropy": 0.0019817352294921875
+    },
+    {
+     "code": "super();",
+     "sbfl_slot": 3,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.20035551633436202,
+     "entropy": 0.305908203125
+    },
+    {
+     "code": "iPrinter = printer;",
+     "sbfl_slot": 4,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.20035551633436202,
+     "entropy": 0.007293701171875
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Chart-5",
+   "project": "Chart",
+   "k4": [
+    6,
+    6
+   ],
+   "source_sha256": "efed523b36fe6911730c616fe5135b7d4b78517d041faa13a933710c5d66ccca",
+   "window": [
+    {
+     "code": "return addOrUpdate(new Double(x), new Double(y));",
+     "sbfl_slot": 1,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.7071067811865475,
+     "entropy": 0.72265625
+    },
+    {
+     "code": "this.data.add(-index - 1, new XYDataItem(x, y));",
+     "sbfl_slot": 2,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.7071067811865475,
+     "entropy": 0.376220703125
+    },
+    {
+     "code": "if (this.autoSort) {",
+     "sbfl_slot": 3,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.5773502691896258,
+     "entropy": 0.489013671875
+    },
+    {
+     "code": "if (getItemCount() > this.maximumItemCount) {",
+     "sbfl_slot": 4,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.5773502691896258,
+     "entropy": 0.720703125
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Time-14",
+   "project": "Time",
+   "k4": [
+    2,
+    1
+   ],
+   "source_sha256": "7005caf1cb2ded7378cca55f8bd0ed28279efd314aca6f45578177c7935bc08b",
+   "window": [
+    {
+     "code": "if (valueToAdd == 0) {",
+     "sbfl_slot": 1,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.329914439536929,
+     "entropy": 0.67822265625
+    },
+    {
+     "code": "if (DateTimeUtils.isContiguous(partial)) {",
+     "sbfl_slot": 2,
+     "rerank_slot": 1,
+     "buggy": true,
+     "sus": 0.329914439536929,
+     "entropy": 2.62890625
+    },
+    {
+     "code": "long instant = 0L;",
+     "sbfl_slot": 3,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.329914439536929,
+     "entropy": 1.0703125
+    },
+    {
+     "code": "for (int i = 0, isize = partial.size(); i < isize; i++) {",
+     "sbfl_slot": 4,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.329914439536929,
+     "entropy": 1.4091796875
+    }
+   ],
+   "outcome": "rerank_only"
+  },
+  {
+   "bug": "Time-9",
+   "project": "Time",
+   "k4": [
+    99,
+    99
+   ],
+   "source_sha256": "7193061194a3371a5d1a102e4b31207556aa1e4a14b4ab0abe8af4e6d1740a3e",
+   "window": [
+    {
+     "code": "String name = cNameProvider.getShortName(locale, iID, nameKey);",
+     "sbfl_slot": 1,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.799502686333539,
+     "entropy": 0.05029296875
+    },
+    {
+     "code": "if (name != null) {",
+     "sbfl_slot": 2,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.799502686333539,
+     "entropy": 0.0025234222412109375
+    },
+    {
+     "code": "return printOffset(getOffset(instant));",
+     "sbfl_slot": 3,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.799502686333539,
+     "entropy": 0.0245819091796875
+    },
+    {
+     "code": "if (locale == null) {",
+     "sbfl_slot": 4,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.7756315349925288,
+     "entropy": 0.00726318359375
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Time-21",
+   "project": "Time",
+   "k4": [
+    11,
+    11
+   ],
+   "source_sha256": "1d332d2a69d6c4f976fcebb69296b4e9fd6df59230232c0cdac8351e195e72d5",
+   "window": [
+    {
+     "code": "Map<String, Map<String, Object>> byIdCache = iByLocaleCache.get(locale);",
+     "sbfl_slot": 1,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.9128709291752769,
+     "entropy": 0.10333251953125
+    },
+    {
+     "code": "if (byIdCache == null) {",
+     "sbfl_slot": 2,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.9128709291752769,
+     "entropy": 0.004871368408203125
+    },
+    {
+     "code": "Map<String, Object> byNameKeyCache = byIdCache.get(id);",
+     "sbfl_slot": 3,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.9128709291752769,
+     "entropy": 0.267822265625
+    },
+    {
+     "code": "if (byNameKeyCache == null) {",
+     "sbfl_slot": 4,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.9128709291752769,
+     "entropy": 0.007476806640625
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Closure-62",
+   "project": "Closure",
+   "k4": [
+    4,
+    1
+   ],
+   "source_sha256": "cc0bbe85774d82a6e88b97c76f537a41ec4851caf0643015750da2c2d3088707",
+   "window": [
+    {
+     "code": "b.append(sourceExcerpt);",
+     "sbfl_slot": 1,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.4472135954999579,
+     "entropy": 0.07391357421875
+    },
+    {
+     "code": "b.append('\\n');",
+     "sbfl_slot": 2,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.4472135954999579,
+     "entropy": 0.440185546875
+    },
+    {
+     "code": "int charno = error.getCharno();",
+     "sbfl_slot": 3,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.4472135954999579,
+     "entropy": 0.8798828125
+    },
+    {
+     "code": "if (excerpt.equals(LINE)",
+     "sbfl_slot": 4,
+     "rerank_slot": 1,
+     "buggy": true,
+     "sus": 0.4472135954999579,
+     "entropy": 3.22265625
+    }
+   ],
+   "outcome": "rerank_only"
+  },
+  {
+   "bug": "Lang-27",
+   "project": "Lang",
+   "k4": [
+    11,
+    11
+   ],
+   "source_sha256": "4c0c6a471378ac990849cb990d558eb70ef167d62b40a4dafafe70cca9b39e77",
+   "window": [
+    {
+     "code": "} catch (NumberFormatException nfe) {",
+     "sbfl_slot": 1,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 1.0,
+     "entropy": 0.10205078125
+    },
+    {
+     "code": "return createBigInteger(numeric);",
+     "sbfl_slot": 2,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 1.0,
+     "entropy": 0.80078125
+    },
+    {
+     "code": "}",
+     "sbfl_slot": 3,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 1.0,
+     "entropy": 0.0117340087890625
+    },
+    {
+     "code": "}",
+     "sbfl_slot": 4,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 1.0,
+     "entropy": 0.00830078125
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Math-4",
+   "project": "Math",
+   "k4": [
+    3,
+    1
+   ],
+   "source_sha256": "387061092bac64dc05d6a91f36ee0ba2d19b87e4411d9ec7d2873e9675732e69",
+   "window": [
+    {
+     "code": "this(new Line(start, end), buildIntervalSet(start, end));",
+     "sbfl_slot": 1,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.2672612419124244,
+     "entropy": 0.200439453125
+    },
+    {
+     "code": "}",
+     "sbfl_slot": 2,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.2672612419124244,
+     "entropy": 0.0113983154296875
+    },
+    {
+     "code": "Vector3D v1D = line.intersection(subLine.line);",
+     "sbfl_slot": 3,
+     "rerank_slot": 1,
+     "buggy": true,
+     "sus": 0.2672612419124244,
+     "entropy": 0.41064453125
+    },
+    {
+     "code": "Location loc1 = remainingRegion.checkPoint(line.toSubSpace(v1D));",
+     "sbfl_slot": 4,
+     "rerank_slot": 2,
+     "buggy": true,
+     "sus": 0.2672612419124244,
+     "entropy": 0.2464599609375
+    }
+   ],
+   "outcome": "rerank_only"
+  },
+  {
+   "bug": "Closure-85",
+   "project": "Closure",
+   "k4": [
+    7,
+    7
+   ],
+   "source_sha256": "1b75472f5cb8e49bccb010fd0aa4bb6b2db736ddabab0ff58e7093b5bcbbe5f7",
+   "window": [
+    {
+     "code": "return n;",
+     "sbfl_slot": 1,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.5773502691896258,
+     "entropy": 3.1953125
+    },
+    {
+     "code": "removeDeadExprStatementSafely(n);",
+     "sbfl_slot": 2,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.5345224838248488,
+     "entropy": 0.498291015625
+    },
+    {
+     "code": "return fallThrough;",
+     "sbfl_slot": 3,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.5345224838248488,
+     "entropy": 0.70458984375
+    },
+    {
+     "code": "List<DiGraphEdge<Node,Branch>> outEdges = gNode.getOutEdges();",
+     "sbfl_slot": 4,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.4472135954999579,
+     "entropy": 0.116943359375
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Chart-7",
+   "project": "Chart",
+   "k4": [
+    99,
+    99
+   ],
+   "source_sha256": "d9b3288996d6de098ad1c84709f799c5937ada3622992ff8d633dfa00fb906d7",
+   "window": [
+    {
+     "code": "return this.maxMiddleIndex;",
+     "sbfl_slot": 1,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.7071067811865475,
+     "entropy": 0.0032291412353515625
+    },
+    {
+     "code": "this.minStartIndex = index;",
+     "sbfl_slot": 2,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.4472135954999579,
+     "entropy": 0.006786346435546875
+    },
+    {
+     "code": "this.minMiddleIndex = index;",
+     "sbfl_slot": 3,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.4472135954999579,
+     "entropy": 0.0007033348083496094
+    },
+    {
+     "code": "this.minEndIndex = index;",
+     "sbfl_slot": 4,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.4472135954999579,
+     "entropy": 0.0016202926635742188
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Math-98",
+   "project": "Math",
+   "k4": [
+    4,
+    1
+   ],
+   "source_sha256": "88fb8a867429c9fa418cd9e39b1a1114ba22f9081b5dc5e3b86af36556e57bd7",
+   "window": [
+    {
+     "code": "if (v.length != this.getColumnDimension()) {",
+     "sbfl_slot": 1,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.4082482904638631,
+     "entropy": 0.10009765625
+    },
+    {
+     "code": "final int nRows = this.getRowDimension();",
+     "sbfl_slot": 2,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.4082482904638631,
+     "entropy": 0.01690673828125
+    },
+    {
+     "code": "final int nCols = this.getColumnDimension();",
+     "sbfl_slot": 3,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.4082482904638631,
+     "entropy": 0.05157470703125
+    },
+    {
+     "code": "final BigDecimal[] out = new BigDecimal[v.length];",
+     "sbfl_slot": 4,
+     "rerank_slot": 1,
+     "buggy": true,
+     "sus": 0.4082482904638631,
+     "entropy": 0.34765625
+    }
+   ],
+   "outcome": "rerank_only"
+  },
+  {
+   "bug": "Mockito-18",
+   "project": "Mockito",
+   "k4": [
+    10,
+    10
+   ],
+   "source_sha256": "9b769d91fbb6eee27a5ec340e93fabdc7e3f6d5813d1ae469d4b37fca37c6cdc",
+   "window": [
+    {
+     "code": "return Primitives.defaultValueForPrimitiveOrWrapper(type);",
+     "sbfl_slot": 1,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.06900655593423542,
+     "entropy": 1.1337890625
+    },
+    {
+     "code": "if (Primitives.isPrimitiveOrWrapper(type)) {",
+     "sbfl_slot": 2,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.047661095351407015,
+     "entropy": 0.4091796875
+    },
+    {
+     "code": "public class ReturnsEmptyValues implements Answer<Object>, Serializable {",
+     "sbfl_slot": 3,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.044237395520380876,
+     "entropy": 1.3701171875
+    },
+    {
+     "code": "ObjectMethodsGuru methodsGuru = new ObjectMethodsGuru();",
+     "sbfl_slot": 4,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.044237395520380876,
+     "entropy": 0.1468505859375
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Closure-30",
+   "project": "Closure",
+   "k4": [
+    13,
+    13
+   ],
+   "source_sha256": "c1bec410963109924d7a42f19e6097c88292510fec6d188d65b4cbdad1c28334",
+   "window": [
+    {
+     "code": "}",
+     "sbfl_slot": 1,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.42008402520840293,
+     "entropy": 0.00940704345703125
+    },
+    {
+     "code": "if (s.scope != jsScope) {",
+     "sbfl_slot": 2,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.408248290463863,
+     "entropy": 1.1123046875
+    },
+    {
+     "code": "computeMustDef(n.getFirstChild(), cfgNode, output, conditional);",
+     "sbfl_slot": 3,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.23570226039551587,
+     "entropy": 0.0999755859375
+    },
+    {
+     "code": "computeMustDef(n.getLastChild(), cfgNode, output, true);",
+     "sbfl_slot": 4,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.23570226039551587,
+     "entropy": 0.21875
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Closure-43",
+   "project": "Closure",
+   "k4": [
+    99,
+    99
+   ],
+   "source_sha256": "bb0ae9831b7e633e6eb70584facd24cdbf75f921838546e02f4ce0dfd464779f",
+   "window": [
+    {
+     "code": "return null;",
+     "sbfl_slot": 1,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.11785113019775793,
+     "entropy": 0.28173828125
+    },
+    {
+     "code": "JSType type = functionNode.getJSType();",
+     "sbfl_slot": 2,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.022238701440076274,
+     "entropy": 0.361083984375
+    },
+    {
+     "code": "if (type != null && type.isFunctionType()) {",
+     "sbfl_slot": 3,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.022238701440076274,
+     "entropy": 0.30224609375
+    },
+    {
+     "code": "FunctionType fnType = type.toMaybeFunctionType();",
+     "sbfl_slot": 4,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.022238701440076274,
+     "entropy": 0.2186279296875
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Lang-7",
+   "project": "Lang",
+   "k4": [
+    11,
+    11
+   ],
+   "source_sha256": "7b53f2c92078b06644b633a9ea53ab5197c985d51b69affa0ed0ad296947aa23",
+   "window": [
+    {
+     "code": "hexDigits--;",
+     "sbfl_slot": 1,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 1.0,
+     "entropy": 0.19970703125
+    },
+    {
+     "code": "throw new NumberFormatException(str + \" is not a valid number.\");",
+     "sbfl_slot": 2,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 1.0,
+     "entropy": 0.00551605224609375
+    },
+    {
+     "code": "} catch (NumberFormatException nfe) { // NOPMD",
+     "sbfl_slot": 3,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 1.0,
+     "entropy": 0.0963134765625
+    },
+    {
+     "code": "return createBigInteger(numeric);",
+     "sbfl_slot": 4,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 1.0,
+     "entropy": 0.93505859375
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Mockito-19",
+   "project": "Mockito",
+   "k4": [
+    8,
+    8
+   ],
+   "source_sha256": "1fa8aabaacb394d62429ed12b0b56569f14fd7772eaca78393712b35a8fd4b39",
+   "window": [
+    {
+     "code": "public class PropertyAndSetterInjection extends MockInjectionStrategy {",
+     "sbfl_slot": 1,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.06621451835231021,
+     "entropy": 2.009765625
+    },
+    {
+     "code": "private final MockCandidateFilter mockCandidateFilter = new TypeBasedCandidateFilter(new NameBasedCandidateFilter(new FinalMockCandidateFilter()));",
+     "sbfl_slot": 2,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.06621451835231021,
+     "entropy": 1.23046875
+    },
+    {
+     "code": "private final ListUtil.Filter<Field> notFinalOrStatic = new ListUtil.Filter<Field>() {",
+     "sbfl_slot": 3,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.06621451835231021,
+     "entropy": 1.291015625
+    },
+    {
+     "code": "injectionOccurred |= true;",
+     "sbfl_slot": 4,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.05572782125753528,
+     "entropy": 1.0498046875
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Chart-1",
+   "project": "Chart",
+   "k4": [
+    6,
+    6
+   ],
+   "source_sha256": "6f71abf99d057a1f7b0645a101cccdfb0f6c56518422c4c0a2c280bacdac2cf0",
+   "window": [
+    {
+     "code": "return result;",
+     "sbfl_slot": 1,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 1.0,
+     "entropy": 0.13623046875
+    },
+    {
+     "code": "LegendItemCollection result = new LegendItemCollection();",
+     "sbfl_slot": 2,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.16222142113076254,
+     "entropy": 0.0557861328125
+    },
+    {
+     "code": "if (this.plot == null) {",
+     "sbfl_slot": 3,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.16222142113076254,
+     "entropy": 2.61328125
+    },
+    {
+     "code": "int index = this.plot.getIndexOf(this);",
+     "sbfl_slot": 4,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.16222142113076254,
+     "entropy": 0.984375
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Closure-40",
+   "project": "Closure",
+   "k4": [
+    99,
+    99
+   ],
+   "source_sha256": "90e28acb76165aaf23c829863d8f9c94de26dcb730dea39085c64a1d9daf2e0e",
+   "window": [
+    {
+     "code": "NameInformation nameInfo = new NameInformation();",
+     "sbfl_slot": 1,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.3333333333333333,
+     "entropy": 0.0117645263671875
+    },
+    {
+     "code": "nameInfo.name = classes.subclassName;",
+     "sbfl_slot": 2,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.3333333333333333,
+     "entropy": 0.89794921875
+    },
+    {
+     "code": "nameInfo.onlyAffectsClassDef = true;",
+     "sbfl_slot": 3,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.3333333333333333,
+     "entropy": 0.12420654296875
+    },
+    {
+     "code": "nameInfo.superclass = classes.superclassName;",
+     "sbfl_slot": 4,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.3333333333333333,
+     "entropy": 1.0849609375
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Chart-8",
+   "project": "Chart",
+   "k4": [
+    17,
+    17
+   ],
+   "source_sha256": "883f01f6515611eb4fbca0635482c383b0b6811ac398b7154f8f62a747bc2caa",
+   "window": [
+    {
+     "code": "}",
+     "sbfl_slot": 1,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.5773502691896258,
+     "entropy": 0.0108489990234375
+    },
+    {
+     "code": "public Week(Date time, TimeZone zone, Locale locale) {",
+     "sbfl_slot": 2,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.5773502691896258,
+     "entropy": 0.0026073455810546875
+    },
+    {
+     "code": "if (time == null) {",
+     "sbfl_slot": 3,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.5773502691896258,
+     "entropy": 0.03900146484375
+    },
+    {
+     "code": "if (zone == null) {",
+     "sbfl_slot": 4,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.5773502691896258,
+     "entropy": 0.006481170654296875
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Lang-52",
+   "project": "Lang",
+   "k4": [
+    99,
+    99
+   ],
+   "source_sha256": "02c7210ef901d5140cc02426c13b760c0794f7f9a0c76eb760cfd6ea6d528890",
+   "window": [
+    {
+     "code": "return escapeJavaStyleString(str, true);",
+     "sbfl_slot": 1,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 1.0,
+     "entropy": 0.003509521484375
+    },
+    {
+     "code": "escapeJavaStyleString(out, str, true);",
+     "sbfl_slot": 2,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 1.0,
+     "entropy": 0.01528167724609375
+    },
+    {
+     "code": "out.write('\\\\');",
+     "sbfl_slot": 3,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 1.0,
+     "entropy": 1.568359375
+    },
+    {
+     "code": "return null;",
+     "sbfl_slot": 4,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.7071067811865475,
+     "entropy": 0.1044921875
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Math-106",
+   "project": "Math",
+   "k4": [
+    1,
+    4
+   ],
+   "source_sha256": "7d4e78c2bd9cc6e74a140e34cb0b20ec6f386c971abf1340894b389b3cfb6f36",
+   "window": [
+    {
+     "code": "int startIndex = pos.getIndex();",
+     "sbfl_slot": 1,
+     "rerank_slot": 4,
+     "buggy": true,
+     "sus": 0.5773502691896258,
+     "entropy": 0.1639404296875
+    },
+    {
+     "code": "char c = parseNextCharacter(source, pos);",
+     "sbfl_slot": 2,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.5773502691896258,
+     "entropy": 1.138671875
+    },
+    {
+     "code": "switch (c) {",
+     "sbfl_slot": 3,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.5773502691896258,
+     "entropy": 0.4560546875
+    },
+    {
+     "code": "break;",
+     "sbfl_slot": 4,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.5773502691896258,
+     "entropy": 2.60546875
+    }
+   ],
+   "outcome": "sbfl_only"
+  },
+  {
+   "bug": "Closure-1",
+   "project": "Closure",
+   "k4": [
+    99,
+    99
+   ],
+   "source_sha256": "11c9b2dffc60ed8a837b8ee7ace04f9c1c96df8efd517f3e6fdec86a75e453b6",
+   "window": [
+    {
+     "code": "argList.removeChild(lastArg);",
+     "sbfl_slot": 1,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.6488856845230502,
+     "entropy": 0.30810546875
+    },
+    {
+     "code": "compiler.reportCodeChange();",
+     "sbfl_slot": 2,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.6488856845230502,
+     "entropy": 1.3115234375
+    },
+    {
+     "code": "}",
+     "sbfl_slot": 3,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.6488856845230502,
+     "entropy": 0.0011997222900390625
+    },
+    {
+     "code": "Var var = fnScope.getVar(lastArg.getString());",
+     "sbfl_slot": 4,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.44172610429938614,
+     "entropy": 0.56103515625
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Closure-107",
+   "project": "Closure",
+   "k4": [
+    1,
+    1
+   ],
+   "source_sha256": "bd9103bdae602c2c62d0541707b56a0dd6510120d77bd157984f10eac400fc21",
+   "window": [
+    {
+     "code": "options.messageBundle = new EmptyMessageBundle();",
+     "sbfl_slot": 1,
+     "rerank_slot": 1,
+     "buggy": true,
+     "sus": 0.24253562503633297,
+     "entropy": 1.0576171875
+    },
+    {
+     "code": "processedArgs.add(matcher.group(1));",
+     "sbfl_slot": 2,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.10482848367219183,
+     "entropy": 0.164794921875
+    },
+    {
+     "code": "String value = matcher.group(2);",
+     "sbfl_slot": 3,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.10482848367219183,
+     "entropy": 0.046722412109375
+    },
+    {
+     "code": "Matcher quotesMatcher = quotesPattern.matcher(value);",
+     "sbfl_slot": 4,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.10482848367219183,
+     "entropy": 0.0195159912109375
+    }
+   ],
+   "outcome": "both"
+  },
+  {
+   "bug": "Closure-111",
+   "project": "Closure",
+   "k4": [
+    99,
+    99
+   ],
+   "source_sha256": "2074df21771f57c83eb04b3fc9553ddf6e1544f864bb2abdc058093f0c7555d3",
+   "window": [
+    {
+     "code": "FlowScope informed = blindScope.createChildFlowScope();",
+     "sbfl_slot": 1,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.12126781251816648,
+     "entropy": 0.406005859375
+    },
+    {
+     "code": "declareNameInScope(informed, parameter, type);",
+     "sbfl_slot": 2,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.12126781251816648,
+     "entropy": 1.7275390625
+    },
+    {
+     "code": "return informed;",
+     "sbfl_slot": 3,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.12126781251816648,
+     "entropy": 0.1646728515625
+    },
+    {
+     "code": "JSType paramType =  getTypeIfRefinable(param, blindScope);",
+     "sbfl_slot": 4,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.1203858530857692,
+     "entropy": 1.478515625
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Lang-61",
+   "project": "Lang",
+   "k4": [
+    21,
+    21
+   ],
+   "source_sha256": "67d125aa82964d5ac067b210b7098f033937972426a8616231b2128a504ed794",
+   "window": [
+    {
+     "code": "int len = (str == null ? 0 : str.length());",
+     "sbfl_slot": 1,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.5,
+     "entropy": 0.031341552734375
+    },
+    {
+     "code": "if (len > 0) {",
+     "sbfl_slot": 2,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.5,
+     "entropy": 0.112060546875
+    },
+    {
+     "code": "int index = indexOf(str, 0);",
+     "sbfl_slot": 3,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.5,
+     "entropy": 0.0229339599609375
+    },
+    {
+     "code": "while (index >= 0) {",
+     "sbfl_slot": 4,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.5,
+     "entropy": 0.5615234375
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Math-28",
+   "project": "Math",
+   "k4": [
+    1,
+    1
+   ],
+   "source_sha256": "ce1fd07a6f36db49cc54ebbb80b2f7455506c7de4f56d32484cc66964308d558",
+   "window": [
+    {
+     "code": "Integer minRow = null;",
+     "sbfl_slot": 1,
+     "rerank_slot": 1,
+     "buggy": true,
+     "sus": 0.5,
+     "entropy": 1.0029296875
+    },
+    {
+     "code": "int minIndex = tableau.getWidth();",
+     "sbfl_slot": 2,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.5,
+     "entropy": 0.92626953125
+    },
+    {
+     "code": "for (Integer row : minRatioPositions) {",
+     "sbfl_slot": 3,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.5,
+     "entropy": 0.2548828125
+    },
+    {
+     "code": "int i = tableau.getNumObjectiveFunctions();",
+     "sbfl_slot": 4,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.5,
+     "entropy": 0.95166015625
+    }
+   ],
+   "outcome": "both"
+  },
+  {
+   "bug": "Closure-12",
+   "project": "Closure",
+   "k4": [
+    99,
+    99
+   ],
+   "source_sha256": "a4528a6665fe27b7d3c73c881f1ef5fe5b36db4aaf440598ec5ab0fb8b9b0b09",
+   "window": [
+    {
+     "code": "GraphNode<Node, Branch> n = getCfg().getNode(defNode);",
+     "sbfl_slot": 1,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.14744195615489714,
+     "entropy": 2.021484375
+    },
+    {
+     "code": "Preconditions.checkNotNull(n);",
+     "sbfl_slot": 2,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.14744195615489714,
+     "entropy": 0.370361328125
+    },
+    {
+     "code": "FlowState<ReachingUses> state = n.getAnnotation();",
+     "sbfl_slot": 3,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.14744195615489714,
+     "entropy": 1.3291015625
+    },
+    {
+     "code": "return state.getOut().mayUseMap.get(jsScope.getVar(name));",
+     "sbfl_slot": 4,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.14744195615489714,
+     "entropy": 1.109375
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Closure-33",
+   "project": "Closure",
+   "k4": [
+    99,
+    99
+   ],
+   "source_sha256": "1390bf7cc83557d1676a80b7d38425c04b0a6ba14e86601f11d42b764e83a229",
+   "window": [
+    {
+     "code": "typeToInfer = getNativeType(JSTypeNative.VOID_TYPE)",
+     "sbfl_slot": 1,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.20412414523193154,
+     "entropy": 1.1865234375
+    },
+    {
+     "code": "for (String prop : constraintObj.getOwnPropertyNames()) {",
+     "sbfl_slot": 2,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.16012815380508713,
+     "entropy": 0.3017578125
+    },
+    {
+     "code": "JSType propType = constraintObj.getPropertyType(prop);",
+     "sbfl_slot": 3,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.16012815380508713,
+     "entropy": 0.435302734375
+    },
+    {
+     "code": "if (!isPropertyTypeDeclared(prop)) {",
+     "sbfl_slot": 4,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.16012815380508713,
+     "entropy": 1.986328125
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Math-88",
+   "project": "Math",
+   "k4": [
+    1,
+    1
+   ],
+   "source_sha256": "8d1d7346dbc17c31843acbd26995467258009668443128f3ef093ab8ab256512",
+   "window": [
+    {
+     "code": "coefficients[i] = 0;",
+     "sbfl_slot": 1,
+     "rerank_slot": 1,
+     "buggy": true,
+     "sus": 0.5773502691896258,
+     "entropy": 2.185546875
+    },
+    {
+     "code": "matrix[row][getSlackVariableOffset() + slackVar++] = -1; // excess",
+     "sbfl_slot": 2,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.4082482904638631,
+     "entropy": 0.7919921875
+    },
+    {
+     "code": "return null;",
+     "sbfl_slot": 3,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.35355339059327373,
+     "entropy": 0.404296875
+    },
+    {
+     "code": "double[] coefficients = new double[getOriginalNumDecisionVariables()];",
+     "sbfl_slot": 4,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.3333333333333333,
+     "entropy": 0.4404296875
+    }
+   ],
+   "outcome": "both"
+  },
+  {
+   "bug": "Chart-18",
+   "project": "Chart",
+   "k4": [
+    3,
+    2
+   ],
+   "source_sha256": "742b33f15d27a5f5262be1c8947de55d61b04d27b9a9152c3b108bc0acd9857d",
+   "window": [
+    {
+     "code": "this.keys.remove(index);",
+     "sbfl_slot": 1,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 1.0,
+     "entropy": 1.4814453125
+    },
+    {
+     "code": "this.values.remove(index);",
+     "sbfl_slot": 2,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 1.0,
+     "entropy": 0.00240325927734375
+    },
+    {
+     "code": "if (index < this.keys.size()) {",
+     "sbfl_slot": 3,
+     "rerank_slot": 2,
+     "buggy": true,
+     "sus": 1.0,
+     "entropy": 0.83642578125
+    },
+    {
+     "code": "}",
+     "sbfl_slot": 4,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 1.0,
+     "entropy": 0.0386962890625
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Mockito-31",
+   "project": "Mockito",
+   "k4": [
+    99,
+    99
+   ],
+   "source_sha256": "12d5cecfec86ab38c05320d354c4114c2922f1863a4919fc633e63dccedcaa96",
+   "window": [
+    {
+     "code": "Class<?> type = invocation.getMethod().getReturnType();",
+     "sbfl_slot": 1,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.16666666666666666,
+     "entropy": 0.2496337890625
+    },
+    {
+     "code": "if (ClassImposterizer.INSTANCE.canImposterise(type)) {",
+     "sbfl_slot": 2,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.16666666666666666,
+     "entropy": 0.7646484375
+    },
+    {
+     "code": "return ClassImposterizer.INSTANCE.imposterise(new ThrowingInterceptor(invocation), type);",
+     "sbfl_slot": 3,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.16666666666666666,
+     "entropy": 0.62109375
+    },
+    {
+     "code": "Object defaultReturnValue = delegate.answer(invocation);",
+     "sbfl_slot": 4,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.12909944487358055,
+     "entropy": 0.229248046875
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Closure-22",
+   "project": "Closure",
+   "k4": [
+    1,
+    1
+   ],
+   "source_sha256": "a3d55d788edae0e8fa9114cc76ad9d2e0a413f1c0ec02364e14ae27e8d54306c",
+   "window": [
+    {
+     "code": "continue;",
+     "sbfl_slot": 1,
+     "rerank_slot": 2,
+     "buggy": true,
+     "sus": 0.5773502691896258,
+     "entropy": 0.791015625
+    },
+    {
+     "code": "Node gramps = parent.getParent();",
+     "sbfl_slot": 2,
+     "rerank_slot": 4,
+     "buggy": true,
+     "sus": 0.3333333333333333,
+     "entropy": 0.62255859375
+    },
+    {
+     "code": "if (gramps.isCall() && parent == gramps.getFirstChild()) {",
+     "sbfl_slot": 3,
+     "rerank_slot": 3,
+     "buggy": true,
+     "sus": 0.3333333333333333,
+     "entropy": 1.0029296875
+    },
+    {
+     "code": "if (n == parent.getLastChild()) {",
+     "sbfl_slot": 4,
+     "rerank_slot": 1,
+     "buggy": true,
+     "sus": 0.3333333333333333,
+     "entropy": 2.154296875
+    }
+   ],
+   "outcome": "both"
+  },
+  {
+   "bug": "Closure-51",
+   "project": "Closure",
+   "k4": [
+    13,
+    13
+   ],
+   "source_sha256": "3b4aad4550d7d77924049125ad1097e5137a1a023418c8efcaec548937411fcf",
+   "window": [
+    {
+     "code": "add(\",\");",
+     "sbfl_slot": 1,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.04656201971797188,
+     "entropy": 2.091796875
+    },
+    {
+     "code": "maybeLineBreak();",
+     "sbfl_slot": 2,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.04656201971797188,
+     "entropy": 0.208984375
+    },
+    {
+     "code": "}",
+     "sbfl_slot": 3,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.04656201971797188,
+     "entropy": 0.0882568359375
+    },
+    {
+     "code": "long value = (long) x;",
+     "sbfl_slot": 4,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.04349196560146415,
+     "entropy": 0.75390625
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Math-24",
+   "project": "Math",
+   "k4": [
+    8,
+    8
+   ],
+   "source_sha256": "ab87e48a0ab17bcb53a3ca18ff073fd8ce3df92bd3db182a2bcf8b8bfc291dd9",
+   "window": [
+    {
+     "code": "if (x <= m) {",
+     "sbfl_slot": 1,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.4082482904638631,
+     "entropy": 2.4140625
+    },
+    {
+     "code": "d = tol1;",
+     "sbfl_slot": 2,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.4082482904638631,
+     "entropy": 0.58837890625
+    },
+    {
+     "code": "u = x + tol1;",
+     "sbfl_slot": 3,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.3779644730092272,
+     "entropy": 0.27001953125
+    },
+    {
+     "code": "v = u;",
+     "sbfl_slot": 4,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.3779644730092272,
+     "entropy": 0.0677490234375
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Lang-8",
+   "project": "Lang",
+   "k4": [
+    99,
+    99
+   ],
+   "source_sha256": "180b055a8d66df0534fa5f80ec3d550a33bcfa0449fbe242531364c987beb4ac",
+   "window": [
+    {
+     "code": "if (tokenLen >= 4) {",
+     "sbfl_slot": 1,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.4364357804719848,
+     "entropy": 1.4033203125
+    },
+    {
+     "code": "rule = new TimeZoneNameRule(mTimeZone, mLocale, TimeZone.SHORT);",
+     "sbfl_slot": 2,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.4364357804719848,
+     "entropy": 0.04541015625
+    },
+    {
+     "code": "break;",
+     "sbfl_slot": 3,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.4364357804719848,
+     "entropy": 0.007904052734375
+    },
+    {
+     "code": "TimeZoneDisplayKey key = new TimeZoneDisplayKey(tz, daylight, style, locale);",
+     "sbfl_slot": 4,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.4364357804719848,
+     "entropy": 0.09423828125
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Math-66",
+   "project": "Math",
+   "k4": [
+    9,
+    9
+   ],
+   "source_sha256": "578490b667bad80b2e4a2c87fa71b91745d4cc6a90d16feaae244eb8b5f5bfda",
+   "window": [
+    {
+     "code": "a = lo;",
+     "sbfl_slot": 1,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.6666666666666666,
+     "entropy": 0.0179595947265625
+    },
+    {
+     "code": "b = hi;",
+     "sbfl_slot": 2,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.6666666666666666,
+     "entropy": 0.102783203125
+    },
+    {
+     "code": "d = p / q;",
+     "sbfl_slot": 3,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.6666666666666666,
+     "entropy": 0.830078125
+    },
+    {
+     "code": "u = x + d;",
+     "sbfl_slot": 4,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.6666666666666666,
+     "entropy": 1.0947265625
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Closure-133",
+   "project": "Closure",
+   "k4": [
+    99,
+    99
+   ],
+   "source_sha256": "1be3deea2c58c2db256ef959ebaf5d4806be169379bf832525e0207bcb2934c0",
+   "window": [
+    {
+     "code": "restoreLookAhead(token);",
+     "sbfl_slot": 1,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.2182178902359924,
+     "entropy": 3.060546875
+    },
+    {
+     "code": "return reportGenericTypeSyntaxWarning();",
+     "sbfl_slot": 2,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.2182178902359924,
+     "entropy": 0.1925048828125
+    },
+    {
+     "code": "return reportTypeSyntaxWarning(\"msg.jsdoc.type.syntax\");",
+     "sbfl_slot": 3,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.20412414523193154,
+     "entropy": 1.7470703125
+    },
+    {
+     "code": "type = createJSTypeExpression(newNode(Token.QMARK));",
+     "sbfl_slot": 4,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.1111111111111111,
+     "entropy": 2.359375
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Chart-6",
+   "project": "Chart",
+   "k4": [
+    15,
+    15
+   ],
+   "source_sha256": "f7b586c8e1df023db9b9f0b1eec273f2d979f64b35de6cab280272b5a27d1dc8",
+   "window": [
+    {
+     "code": "return super.hashCode();",
+     "sbfl_slot": 1,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.7071067811865475,
+     "entropy": 0.1207275390625
+    },
+    {
+     "code": "Shape shape = getShape(i);",
+     "sbfl_slot": 2,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.7071067811865475,
+     "entropy": 0.80859375
+    },
+    {
+     "code": "if (shape != null) {",
+     "sbfl_slot": 3,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.7071067811865475,
+     "entropy": 0.289794921875
+    },
+    {
+     "code": "stream.writeInt(i);",
+     "sbfl_slot": 4,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.7071067811865475,
+     "entropy": 0.156005859375
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Math-9",
+   "project": "Math",
+   "k4": [
+    1,
+    1
+   ],
+   "source_sha256": "46348fe116f1fcc8fa60863b021f02d5a28a4c46e23938a83d24753d5f375df1",
+   "window": [
+    {
+     "code": "final Line reverted = new Line(zero, zero.subtract(direction));",
+     "sbfl_slot": 1,
+     "rerank_slot": 1,
+     "buggy": true,
+     "sus": 1.0,
+     "entropy": 1.1181640625
+    },
+    {
+     "code": "return reverted;",
+     "sbfl_slot": 2,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 1.0,
+     "entropy": 0.2119140625
+    },
+    {
+     "code": "return direction;",
+     "sbfl_slot": 3,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.31622776601683794,
+     "entropy": 0.1273193359375
+    },
+    {
+     "code": "public Line(final Vector3D p1, final Vector3D p2) throws MathIllegalArgumentException {",
+     "sbfl_slot": 4,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.19245008972987526,
+     "entropy": 0.0665283203125
+    }
+   ],
+   "outcome": "both"
+  },
+  {
+   "bug": "Closure-86",
+   "project": "Closure",
+   "k4": [
+    2,
+    1
+   ],
+   "source_sha256": "38a446dd8dfdbfee3881bccf02bae03b015d5c7b1bb4792323393d924db412bd",
+   "window": [
+    {
+     "code": "return false;",
+     "sbfl_slot": 1,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.6666666666666666,
+     "entropy": 0.11883544921875
+    },
+    {
+     "code": "return true;",
+     "sbfl_slot": 2,
+     "rerank_slot": 1,
+     "buggy": true,
+     "sus": 0.5499719409228703,
+     "entropy": 2.82421875
+    },
+    {
+     "code": "return evaluatesToLocalValue(value, Predicates.<Node>alwaysFalse());",
+     "sbfl_slot": 3,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.30377412562192235,
+     "entropy": 0.74560546875
+    },
+    {
+     "code": "switch (value.getType()) {",
+     "sbfl_slot": 4,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.30377412562192235,
+     "entropy": 0.11444091796875
+    }
+   ],
+   "outcome": "rerank_only"
+  },
+  {
+   "bug": "Closure-121",
+   "project": "Closure",
+   "k4": [
+    99,
+    99
+   ],
+   "source_sha256": "8677cbeba3291a829732d49efd5dfd881283cedf510279b0972d28f6d341297d",
+   "window": [
+    {
+     "code": "return Predicates.<Var>alwaysTrue();",
+     "sbfl_slot": 1,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.07580980435789034,
+     "entropy": 0.8486328125
+    },
+    {
+     "code": "boolean inlineAllStrings) {",
+     "sbfl_slot": 2,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.05997601439040672,
+     "entropy": 0.0050506591796875
+    },
+    {
+     "code": "private final IdentifyConstants identifyConstants = new IdentifyConstants();",
+     "sbfl_slot": 3,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.05997601439040672,
+     "entropy": 0.95263671875
+    },
+    {
+     "code": "this.compiler = compiler;",
+     "sbfl_slot": 4,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.05997601439040672,
+     "entropy": 0.00560760498046875
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Closure-70",
+   "project": "Closure",
+   "k4": [
+    99,
+    99
+   ],
+   "source_sha256": "f821e11f5a2aa596e7bba8c124fb2e6e197b0476e08ea48020d4239f34dcadd5",
+   "window": [
+    {
+     "code": "JSType type = functionNode.getJSType();",
+     "sbfl_slot": 1,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.03027690723576271,
+     "entropy": 0.2222900390625
+    },
+    {
+     "code": "if (type != null && type instanceof FunctionType) {",
+     "sbfl_slot": 2,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.03027690723576271,
+     "entropy": 0.376220703125
+    },
+    {
+     "code": "FunctionType fnType = (FunctionType) type;",
+     "sbfl_slot": 3,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.03027690723576271,
+     "entropy": 0.027313232421875
+    },
+    {
+     "code": "ObjectType fnThisType = fnType.getTypeOfThis();",
+     "sbfl_slot": 4,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.03027690723576271,
+     "entropy": 0.78076171875
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Time-4",
+   "project": "Time",
+   "k4": [
+    99,
+    99
+   ],
+   "source_sha256": "9d17657679d57a1b619e8407815be4a98a0dff6c8fbd533908d689164369576b",
+   "window": [
+    {
+     "code": "DurationField rangeField = fieldType.getRangeDurationType().getField(iChronology);",
+     "sbfl_slot": 1,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.4082482904638631,
+     "entropy": 0.4208984375
+    },
+    {
+     "code": "DurationField loopRangeField = loopType.getRangeDurationType().getField(iChronology);",
+     "sbfl_slot": 2,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.4082482904638631,
+     "entropy": 0.046356201171875
+    },
+    {
+     "code": "if (rangeField.compareTo(loopRangeField) > 0) {",
+     "sbfl_slot": 3,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.4082482904638631,
+     "entropy": 0.52685546875
+    },
+    {
+     "code": "break;",
+     "sbfl_slot": 4,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.3779644730092272,
+     "entropy": 0.020477294921875
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Closure-31",
+   "project": "Closure",
+   "k4": [
+    99,
+    99
+   ],
+   "source_sha256": "15e4b93894f8b219afe78da11a161d8cc856c0bf89b43805a7e1598882d4a427",
+   "window": [
+    {
+     "code": "CompilerInput input = new CompilerInput(",
+     "sbfl_slot": 1,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.1849000654084097,
+     "entropy": 0.5478515625
+    },
+    {
+     "code": "putCompilerInput(input.getInputId(), input);",
+     "sbfl_slot": 2,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.1849000654084097,
+     "entropy": 0.1929931640625
+    },
+    {
+     "code": "return input.getAstRoot(this);",
+     "sbfl_slot": 3,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.1849000654084097,
+     "entropy": 0.031524658203125
+    },
+    {
+     "code": "if (inputs.isEmpty()) {",
+     "sbfl_slot": 4,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.1421338109037403,
+     "entropy": 2.40625
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Closure-53",
+   "project": "Closure",
+   "k4": [
+    99,
+    99
+   ],
+   "source_sha256": "3a81cba5ead166c027456327e75140eb3161687f199f16558a0a3eb55419882e",
+   "window": [
+    {
+     "code": "Supplier<String> safeNameIdSupplier) {",
+     "sbfl_slot": 1,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.10153461651336192,
+     "entropy": 0.00815582275390625
+    },
+    {
+     "code": "this.compiler = compiler;",
+     "sbfl_slot": 2,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.10153461651336192,
+     "entropy": 0.0201873779296875
+    },
+    {
+     "code": "this.safeNameIdSupplier = safeNameIdSupplier;",
+     "sbfl_slot": 3,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.10153461651336192,
+     "entropy": 0.00119781494140625
+    },
+    {
+     "code": "}",
+     "sbfl_slot": 4,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.10153461651336192,
+     "entropy": 0.046417236328125
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Closure-45",
+   "project": "Closure",
+   "k4": [
+    8,
+    8
+   ],
+   "source_sha256": "73335acdd500b7d7f5355046bcd12e80388b36b31e22fc5a4742d7d86e0c139e",
+   "window": [
+    {
+     "code": "hasPropertyAssign = true;",
+     "sbfl_slot": 1,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.24253562503633297,
+     "entropy": 0.0714111328125
+    },
+    {
+     "code": "} else if (!NodeUtil.isLiteralValue(",
+     "sbfl_slot": 2,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.23570226039551587,
+     "entropy": 0.9912109375
+    },
+    {
+     "code": "assign.remove();",
+     "sbfl_slot": 3,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.19245008972987526,
+     "entropy": 1.0048828125
+    },
+    {
+     "code": "compiler.reportCodeChange();",
+     "sbfl_slot": 4,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.19245008972987526,
+     "entropy": 0.322265625
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Lang-21",
+   "project": "Lang",
+   "k4": [
+    2,
+    1
+   ],
+   "source_sha256": "bcfd8a5856de16a48de628e17867f2d507f324294432d7f294688820aa652fb4",
+   "window": [
+    {
+     "code": "if (cal1 == null || cal2 == null) {",
+     "sbfl_slot": 1,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 1.0,
+     "entropy": 0.0094451904296875
+    },
+    {
+     "code": "return (cal1.get(Calendar.MILLISECOND) == cal2.get(Calendar.MILLISECOND) &&",
+     "sbfl_slot": 2,
+     "rerank_slot": 1,
+     "buggy": true,
+     "sus": 1.0,
+     "entropy": 0.3251953125
+    }
+   ],
+   "outcome": "rerank_only"
+  },
+  {
+   "bug": "Mockito-33",
+   "project": "Mockito",
+   "k4": [
+    11,
+    11
+   ],
+   "source_sha256": "b8bc1cf0d1c7c96c1d46f703f25fc4561923aefc9ebb615778952c9f83ee74ad",
+   "window": [
+    {
+     "code": "return false;",
+     "sbfl_slot": 1,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.09128709291752768,
+     "entropy": 0.08154296875
+    },
+    {
+     "code": "return this.matchers;",
+     "sbfl_slot": 2,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.08432740427115679,
+     "entropy": 0.296142578125
+    },
+    {
+     "code": "return this.invocation;",
+     "sbfl_slot": 3,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.07705141285294195,
+     "entropy": 0.4072265625
+    },
+    {
+     "code": "public InvocationMatcher(Invocation invocation, List<Matcher> matchers) {",
+     "sbfl_slot": 4,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.07358363681855504,
+     "entropy": 0.045166015625
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Math-19",
+   "project": "Math",
+   "k4": [
+    8,
+    8
+   ],
+   "source_sha256": "e8980ce2c5bc36944071b032806dfe4e14c7a1a3556803788ae3050bd7c1875e",
+   "window": [
+    {
+     "code": "this(0);",
+     "sbfl_slot": 1,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.7071067811865475,
+     "entropy": 1.9169921875
+    },
+    {
+     "code": "}",
+     "sbfl_slot": 2,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.7071067811865475,
+     "entropy": 0.00734710693359375
+    },
+    {
+     "code": "this(lambda, null, DEFAULT_MAXITERATIONS, DEFAULT_STOPFITNESS,",
+     "sbfl_slot": 3,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.7071067811865475,
+     "entropy": 0.2406005859375
+    },
+    {
+     "code": "}",
+     "sbfl_slot": 4,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.7071067811865475,
+     "entropy": 0.01194000244140625
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Closure-106",
+   "project": "Closure",
+   "k4": [
+    2,
+    1
+   ],
+   "source_sha256": "815c67c800f612c4f413086663638e964302981dca71a71c379669544a54012f",
+   "window": [
+    {
+     "code": "return null;",
+     "sbfl_slot": 1,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.5,
+     "entropy": 0.045074462890625
+    },
+    {
+     "code": "if (parseDocumentation) {",
+     "sbfl_slot": 2,
+     "rerank_slot": 1,
+     "buggy": true,
+     "sus": 0.5,
+     "entropy": 3.703125
+    },
+    {
+     "code": "return currentInfo.documentBlock(description);",
+     "sbfl_slot": 3,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.5,
+     "entropy": 0.7548828125
+    },
+    {
+     "code": "public JSDocInfoBuilder(boolean parseDocumentation) {",
+     "sbfl_slot": 4,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.07987230638308716,
+     "entropy": 0.491455078125
+    }
+   ],
+   "outcome": "rerank_only"
+  },
+  {
+   "bug": "Lang-3",
+   "project": "Lang",
+   "k4": [
+    3,
+    3
+   ],
+   "source_sha256": "650abe8e80dc0ed71cdad507617022e0b7fed85d4ac7b2c51bf23e851ad07a6a",
+   "window": [
+    {
+     "code": "dec = str.substring(decPos + 1);",
+     "sbfl_slot": 1,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.5773502691896258,
+     "entropy": 0.1357421875
+    },
+    {
+     "code": "exp = null;",
+     "sbfl_slot": 2,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.5,
+     "entropy": 0.1607666015625
+    },
+    {
+     "code": "if (!(f.isInfinite() || (f.floatValue() == 0.0F && !allZeros))) {",
+     "sbfl_slot": 3,
+     "rerank_slot": 3,
+     "buggy": true,
+     "sus": 0.5,
+     "entropy": 0.057220458984375
+    },
+    {
+     "code": "return f;",
+     "sbfl_slot": 4,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.5,
+     "entropy": 0.005435943603515625
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Lang-1",
+   "project": "Lang",
+   "k4": [
+    3,
+    3
+   ],
+   "source_sha256": "4b8048f1be9ef4dbb07b96dfc3d73218c9c9607300fbcf6459f944fcf4ae3bbc",
+   "window": [
+    {
+     "code": "pfxLen += pfx.length();",
+     "sbfl_slot": 1,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.5,
+     "entropy": 0.7685546875
+    },
+    {
+     "code": "break;",
+     "sbfl_slot": 2,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.5,
+     "entropy": 1.0673828125
+    },
+    {
+     "code": "final int hexDigits = str.length() - pfxLen;",
+     "sbfl_slot": 3,
+     "rerank_slot": 4,
+     "buggy": true,
+     "sus": 0.5,
+     "entropy": 0.2467041015625
+    },
+    {
+     "code": "if (hexDigits > 16) { // too many for Long",
+     "sbfl_slot": 4,
+     "rerank_slot": 3,
+     "buggy": true,
+     "sus": 0.5,
+     "entropy": 0.75390625
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Chart-3",
+   "project": "Chart",
+   "k4": [
+    3,
+    1
+   ],
+   "source_sha256": "a71b3c4deafb99dc7bd677c43a55a8e082045d7ea7a4d4fb09a60d4393807979",
+   "window": [
+    {
+     "code": "if (start < 0) {",
+     "sbfl_slot": 1,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.5773502691896258,
+     "entropy": 0.09686279296875
+    },
+    {
+     "code": "if (end < start) {",
+     "sbfl_slot": 2,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.5773502691896258,
+     "entropy": 0.50439453125
+    },
+    {
+     "code": "TimeSeries copy = (TimeSeries) super.clone();",
+     "sbfl_slot": 3,
+     "rerank_slot": 3,
+     "buggy": true,
+     "sus": 0.5773502691896258,
+     "entropy": 0.2476806640625
+    },
+    {
+     "code": "copy.data = new java.util.ArrayList();",
+     "sbfl_slot": 4,
+     "rerank_slot": 1,
+     "buggy": true,
+     "sus": 0.5773502691896258,
+     "entropy": 0.7685546875
+    }
+   ],
+   "outcome": "rerank_only"
+  },
+  {
+   "bug": "Math-94",
+   "project": "Math",
+   "k4": [
+    21,
+    21
+   ],
+   "source_sha256": "49ea384a8bca57514e0ad76daaa1cdc945f99bc4f7045401ff28fd44c880f783",
+   "window": [
+    {
+     "code": "return (Math.abs(u) + Math.abs(v));",
+     "sbfl_slot": 1,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.2886751345948129,
+     "entropy": 1.7236328125
+    },
+    {
+     "code": "u /= 2;",
+     "sbfl_slot": 2,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.2182178902359924,
+     "entropy": 0.798828125
+    },
+    {
+     "code": "v /= 2;",
+     "sbfl_slot": 3,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.2182178902359924,
+     "entropy": 0.0693359375
+    },
+    {
+     "code": "k++; // cast out twos.",
+     "sbfl_slot": 4,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.2182178902359924,
+     "entropy": 2.134765625
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Chart-13",
+   "project": "Chart",
+   "k4": [
+    99,
+    99
+   ],
+   "source_sha256": "90a28827ca09bd7b116adfadb97938064437fb11cd6d733bca7d37ada5ee267f",
+   "window": [
+    {
+     "code": "else if (w == LengthConstraintType.FIXED) {",
+     "sbfl_slot": 1,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 1.0,
+     "entropy": 0.0810546875
+    },
+    {
+     "code": "if (h == LengthConstraintType.NONE) {",
+     "sbfl_slot": 2,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 1.0,
+     "entropy": 0.004756927490234375
+    },
+    {
+     "code": "contentSize = arrangeFN(container, g2, constraint.getWidth());",
+     "sbfl_slot": 3,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 1.0,
+     "entropy": 1.220703125
+    },
+    {
+     "code": "else if (h == LengthConstraintType.FIXED) {",
+     "sbfl_slot": 4,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 1.0,
+     "entropy": 0.0011472702026367188
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Math-82",
+   "project": "Math",
+   "k4": [
+    99,
+    99
+   ],
+   "source_sha256": "123a630906bf6e3d86635d66f53b99d7059ee5ccb956a2094b982a957a885e46",
+   "window": [
+    {
+     "code": "return;",
+     "sbfl_slot": 1,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.5773502691896258,
+     "entropy": 2.294921875
+    },
+    {
+     "code": "return false;",
+     "sbfl_slot": 2,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.3333333333333333,
+     "entropy": 0.006591796875
+    },
+    {
+     "code": "doIteration(tableau);",
+     "sbfl_slot": 3,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.3333333333333333,
+     "entropy": 0.0300140380859375
+    },
+    {
+     "code": "return true;",
+     "sbfl_slot": 4,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.2886751345948129,
+     "entropy": 0.11358642578125
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Closure-47",
+   "project": "Closure",
+   "k4": [
+    12,
+    12
+   ],
+   "source_sha256": "a311fcea5c85981d88c625364889e5d5a986030014975689cd35a1b329d88ed6",
+   "window": [
+    {
+     "code": "return sourceFile;",
+     "sbfl_slot": 1,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.5387480237611791,
+     "entropy": 0.0183563232421875
+    },
+    {
+     "code": "generator.validate(validate);",
+     "sbfl_slot": 2,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.5333333333333333,
+     "entropy": 0.0280303955078125
+    },
+    {
+     "code": "}",
+     "sbfl_slot": 3,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.5333333333333333,
+     "entropy": 0.0047607421875
+    },
+    {
+     "code": "private SourceMap(SourceMapGenerator generator) {",
+     "sbfl_slot": 4,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.5180191265905408,
+     "entropy": 0.650390625
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Math-81",
+   "project": "Math",
+   "k4": [
+    10,
+    10
+   ],
+   "source_sha256": "a018c80d14504afb5dd2accc89f15c95e2bf673085c865a4019cfe40a152776d",
+   "window": [
+    {
+     "code": "return;",
+     "sbfl_slot": 1,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.5773502691896258,
+     "entropy": 0.01898193359375
+    },
+    {
+     "code": "tType = -5;",
+     "sbfl_slot": 2,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.5773502691896258,
+     "entropy": 2.380859375
+    },
+    {
+     "code": "double s = 0.25 * dMin;",
+     "sbfl_slot": 3,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.5773502691896258,
+     "entropy": 1.5078125
+    },
+    {
+     "code": "final int np = nn - 2 * pingPong;",
+     "sbfl_slot": 4,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.5773502691896258,
+     "entropy": 0.7392578125
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Lang-54",
+   "project": "Lang",
+   "k4": [
+    3,
+    2
+   ],
+   "source_sha256": "cd61120846d5af8dad176c141c19c7648115832788d47d7cc656a63e9b3cc29a",
+   "window": [
+    {
+     "code": "throw new IllegalArgumentException(\"Invalid locale format: \" + str);",
+     "sbfl_slot": 1,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.7071067811865475,
+     "entropy": 0.0009822845458984375
+    },
+    {
+     "code": "if (str.charAt(2) != '_') {",
+     "sbfl_slot": 2,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.5773502691896258,
+     "entropy": 0.5947265625
+    },
+    {
+     "code": "char ch3 = str.charAt(3);",
+     "sbfl_slot": 3,
+     "rerank_slot": 2,
+     "buggy": true,
+     "sus": 0.5773502691896258,
+     "entropy": 0.2037353515625
+    },
+    {
+     "code": "char ch4 = str.charAt(4);",
+     "sbfl_slot": 4,
+     "rerank_slot": 4,
+     "buggy": true,
+     "sus": 0.5773502691896258,
+     "entropy": 0.01204681396484375
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Chart-10",
+   "project": "Chart",
+   "k4": [
+    3,
+    1
+   ],
+   "source_sha256": "931d55675cc5de34fe3af7ecbe468f2cf2e1573ecf53f9aff94fa4446252eecb",
+   "window": [
+    {
+     "code": "super();",
+     "sbfl_slot": 1,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 1.0,
+     "entropy": 0.51318359375
+    },
+    {
+     "code": "}",
+     "sbfl_slot": 2,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 1.0,
+     "entropy": 0.027740478515625
+    },
+    {
+     "code": "return \" title=\\\"\" + toolTipText",
+     "sbfl_slot": 3,
+     "rerank_slot": 1,
+     "buggy": true,
+     "sus": 1.0,
+     "entropy": 0.6650390625
+    }
+   ],
+   "outcome": "rerank_only"
+  },
+  {
+   "bug": "Mockito-20",
+   "project": "Mockito",
+   "k4": [
+    5,
+    5
+   ],
+   "source_sha256": "a1e32f11f296bf47073b528a349c9c8042408b31b0c13d09d0fd4a690cf31683",
+   "window": [
+    {
+     "code": "if (settings.getSerializableMode() == SerializableMode.ACROSS_CLASSLOADERS) {",
+     "sbfl_slot": 1,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.10747839917140743,
+     "entropy": 0.6328125
+    },
+    {
+     "code": "Class<? extends T> mockedProxyType = cachingMockBytecodeGenerator.get(",
+     "sbfl_slot": 2,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.10747839917140743,
+     "entropy": 0.810546875
+    },
+    {
+     "code": "settings.getTypeToMock(),",
+     "sbfl_slot": 3,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.10747839917140743,
+     "entropy": 0.09783935546875
+    },
+    {
+     "code": "settings.getExtraInterfaces()",
+     "sbfl_slot": 4,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.10747839917140743,
+     "entropy": 1.8466796875
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Mockito-1",
+   "project": "Mockito",
+   "k4": [
+    2,
+    2
+   ],
+   "source_sha256": "2e9954347dad87f5c020dbb626f70a423c92645c92e81e97cd73b0c93e3c940e",
+   "window": [
+    {
+     "code": "int indexOfVararg = invocation.getRawArguments().length - 1;",
+     "sbfl_slot": 1,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.9013878188659974,
+     "entropy": 1.8369140625
+    },
+    {
+     "code": "throw new UnsupportedOperationException();",
+     "sbfl_slot": 2,
+     "rerank_slot": 2,
+     "buggy": true,
+     "sus": 0.9013878188659974,
+     "entropy": 1.7119140625
+    },
+    {
+     "code": "this.matchers = matchers;",
+     "sbfl_slot": 3,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.25677629550654774,
+     "entropy": 0.134765625
+    },
+    {
+     "code": "if (params1[i] != params2[i])",
+     "sbfl_slot": 4,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.2246516108404967,
+     "entropy": 1.857421875
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Math-21",
+   "project": "Math",
+   "k4": [
+    5,
+    5
+   ],
+   "source_sha256": "214f1c242a36ee059464b83186dc7339e4719c30f2d2eaffe96b0bebd4b02c90",
+   "window": [
+    {
+     "code": "throws NonPositiveDefiniteMatrixException {",
+     "sbfl_slot": 1,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.7071067811865475,
+     "entropy": 0.26220703125
+    },
+    {
+     "code": "final int order = matrix.getRowDimension();",
+     "sbfl_slot": 2,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.7071067811865475,
+     "entropy": 0.296142578125
+    },
+    {
+     "code": "final double[][] c = matrix.getData();",
+     "sbfl_slot": 3,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.7071067811865475,
+     "entropy": 0.439208984375
+    },
+    {
+     "code": "final double[][] b = new double[order][order];",
+     "sbfl_slot": 4,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.7071067811865475,
+     "entropy": 0.60595703125
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Chart-16",
+   "project": "Chart",
+   "k4": [
+    1,
+    2
+   ],
+   "source_sha256": "a7d0f2fcdb2d901cfecc2e0a056d468e21b6c0800bcf61986e3bcb872523ec49",
+   "window": [
+    {
+     "code": "this.seriesKeys = null;",
+     "sbfl_slot": 1,
+     "rerank_slot": 2,
+     "buggy": true,
+     "sus": 0.7559289460184544,
+     "entropy": 0.0850830078125
+    },
+    {
+     "code": "this.categoryKeys = null;",
+     "sbfl_slot": 2,
+     "rerank_slot": 3,
+     "buggy": true,
+     "sus": 0.7559289460184544,
+     "entropy": 0.01318359375
+    },
+    {
+     "code": "this(DataUtilities.createNumberArray2D(starts),",
+     "sbfl_slot": 3,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.6172133998483676,
+     "entropy": 0.52001953125
+    },
+    {
+     "code": "}",
+     "sbfl_slot": 4,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.6172133998483676,
+     "entropy": 0.009735107421875
+    }
+   ],
+   "outcome": "sbfl_only"
+  },
+  {
+   "bug": "Time-23",
+   "project": "Time",
+   "k4": [
+    99,
+    99
+   ],
+   "source_sha256": "3178fdf4e43344e56f69e9fe036e8bc33c0168a142a39580f3b960c20653eb19",
+   "window": [
+    {
+     "code": "String name = cNameProvider.getShortName(locale, iID, nameKey);",
+     "sbfl_slot": 1,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.8198915917499229,
+     "entropy": 0.05029296875
+    },
+    {
+     "code": "if (name != null) {",
+     "sbfl_slot": 2,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.8198915917499229,
+     "entropy": 0.0025234222412109375
+    },
+    {
+     "code": "return printOffset(getOffset(instant));",
+     "sbfl_slot": 3,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.8198915917499229,
+     "entropy": 0.0245819091796875
+    },
+    {
+     "code": "if (locale == null) {",
+     "sbfl_slot": 4,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.7877263614433762,
+     "entropy": 0.00726318359375
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Math-12",
+   "project": "Math",
+   "k4": [
+    99,
+    99
+   ],
+   "source_sha256": "2d656dd93c8c7cf77492f175f109a1bfc403855a1afd59cae1667825787b4b6d",
+   "window": [
+    {
+     "code": "if (Double.isNaN(nextGaussian)) {",
+     "sbfl_slot": 1,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.21004201260420147,
+     "entropy": 0.462890625
+    },
+    {
+     "code": "final double x = nextDouble();",
+     "sbfl_slot": 2,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.21004201260420147,
+     "entropy": 0.220947265625
+    },
+    {
+     "code": "final double y = nextDouble();",
+     "sbfl_slot": 3,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.21004201260420147,
+     "entropy": 0.046783447265625
+    },
+    {
+     "code": "final double alpha = 2 * FastMath.PI * x;",
+     "sbfl_slot": 4,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.21004201260420147,
+     "entropy": 1.603515625
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Closure-79",
+   "project": "Closure",
+   "k4": [
+    13,
+    13
+   ],
+   "source_sha256": "888941339eff27b95fa7644527bb88ad2a33868dd843acf722d338c081a5bed5",
+   "window": [
+    {
+     "code": "MakeDeclaredNamesUnique renamer = new MakeDeclaredNamesUnique();",
+     "sbfl_slot": 1,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.010564428184106456,
+     "entropy": 0.2109375
+    },
+    {
+     "code": "NodeTraversal t = new NodeTraversal(compiler, renamer);",
+     "sbfl_slot": 2,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.010564428184106456,
+     "entropy": 0.41015625
+    },
+    {
+     "code": "t.traverseRoots(externs, root);",
+     "sbfl_slot": 3,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.010564428184106456,
+     "entropy": 0.08135986328125
+    },
+    {
+     "code": "removeDuplicateDeclarations(externs, root);",
+     "sbfl_slot": 4,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.010564428184106456,
+     "entropy": 0.427001953125
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Mockito-25",
+   "project": "Mockito",
+   "k4": [
+    1,
+    2
+   ],
+   "source_sha256": "5694498748ce4e4874c77fb2e25b1b5896b9490c69d6e4872c798b9239da593d",
+   "window": [
+    {
+     "code": "return getMock(invocation);",
+     "sbfl_slot": 1,
+     "rerank_slot": 2,
+     "buggy": true,
+     "sus": 0.34698895917974415,
+     "entropy": 0.36279296875
+    },
+    {
+     "code": "InternalMockHandler<Object> handler = new MockUtil().getMockHandler(invocation.getMock());",
+     "sbfl_slot": 2,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.34698895917974415,
+     "entropy": 1.1845703125
+    },
+    {
+     "code": "InvocationContainerImpl container = (InvocationContainerImpl) handler.getInvocationContainer();",
+     "sbfl_slot": 3,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.34698895917974415,
+     "entropy": 0.349853515625
+    },
+    {
+     "code": "for (StubbedInvocationMatcher stubbedInvocationMatcher : container.getStubbedInvocations()) {",
+     "sbfl_slot": 4,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.34698895917974415,
+     "entropy": 0.314697265625
+    }
+   ],
+   "outcome": "sbfl_only"
+  },
+  {
+   "bug": "Lang-20",
+   "project": "Lang",
+   "k4": [
+    8,
+    8
+   ],
+   "source_sha256": "e352510f58067a6d3c8380872d403f410327fd669187a6a9369e4c7645c1d7d5",
+   "window": [
+    {
+     "code": "return null;",
+     "sbfl_slot": 1,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.7071067811865475,
+     "entropy": 0.022735595703125
+    },
+    {
+     "code": "if (array == null) {",
+     "sbfl_slot": 2,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.5,
+     "entropy": 0.034698486328125
+    },
+    {
+     "code": "return join(array, separator, 0, array.length);",
+     "sbfl_slot": 3,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.5,
+     "entropy": 0.63232421875
+    },
+    {
+     "code": "if (array == null) {",
+     "sbfl_slot": 4,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.5,
+     "entropy": 0.049774169921875
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Closure-114",
+   "project": "Closure",
+   "k4": [
+    99,
+    99
+   ],
+   "source_sha256": "3b6a55333da63e9982dfbd7d2fc5bc4d1affbb99344bae7ff916af00ebc6513f",
+   "window": [
+    {
+     "code": "Node replacement = n.getLastChild();",
+     "sbfl_slot": 1,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.30151134457776363,
+     "entropy": 0.4248046875
+    },
+    {
+     "code": "replacement.detachFromParent();",
+     "sbfl_slot": 2,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.30151134457776363,
+     "entropy": 0.11663818359375
+    },
+    {
+     "code": "changeProxy.replaceWith(parent, n, replacement);",
+     "sbfl_slot": 3,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.30151134457776363,
+     "entropy": 0.25146484375
+    },
+    {
+     "code": "} else {",
+     "sbfl_slot": 4,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.30151134457776363,
+     "entropy": 0.5625
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Lang-65",
+   "project": "Lang",
+   "k4": [
+    7,
+    7
+   ],
+   "source_sha256": "dad7cec15b260b083bc5279990539f73248db9036405767b6c2b5b514f4d9da7",
+   "window": [
+    {
+     "code": "if (date == null) {",
+     "sbfl_slot": 1,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.7071067811865475,
+     "entropy": 0.00803375244140625
+    },
+    {
+     "code": "Calendar gval = Calendar.getInstance();",
+     "sbfl_slot": 2,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.7071067811865475,
+     "entropy": 0.5546875
+    },
+    {
+     "code": "gval.setTime(date);",
+     "sbfl_slot": 3,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.7071067811865475,
+     "entropy": 0.1282958984375
+    },
+    {
+     "code": "modify(gval, field, false);",
+     "sbfl_slot": 4,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.7071067811865475,
+     "entropy": 0.303466796875
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Mockito-34",
+   "project": "Mockito",
+   "k4": [
+    6,
+    6
+   ],
+   "source_sha256": "9aa009b407a831ece4347d060875ccd1ce4a9d1d7642e56db94d198ceb0ae2e8",
+   "window": [
+    {
+     "code": "this.matchers = matchers;",
+     "sbfl_slot": 1,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.10882143751650175,
+     "entropy": 0.05023193359375
+    },
+    {
+     "code": "((CapturesArguments) m).captureFrom(i.getArguments()[k]);",
+     "sbfl_slot": 2,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.09325048082403138,
+     "entropy": 0.5830078125
+    },
+    {
+     "code": "this(invocation, Collections.<Matcher>emptyList());",
+     "sbfl_slot": 3,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.06804138174397717,
+     "entropy": 0.0770263671875
+    },
+    {
+     "code": "}",
+     "sbfl_slot": 4,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.06804138174397717,
+     "entropy": 0.00341033935546875
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Chart-17",
+   "project": "Chart",
+   "k4": [
+    6,
+    6
+   ],
+   "source_sha256": "f79fadde06eb5a6be27a0362952d445a982e3193874db803a806ed6d63485077",
+   "window": [
+    {
+     "code": "throw new IllegalArgumentException(\"Requires start <= end.\");",
+     "sbfl_slot": 1,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.7071067811865475,
+     "entropy": 0.07293701171875
+    },
+    {
+     "code": "if (start < 0) {",
+     "sbfl_slot": 2,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.4472135954999579,
+     "entropy": 0.08447265625
+    },
+    {
+     "code": "if (end < start) {",
+     "sbfl_slot": 3,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.4472135954999579,
+     "entropy": 0.311767578125
+    },
+    {
+     "code": "this(name, DEFAULT_DOMAIN_DESCRIPTION, DEFAULT_RANGE_DESCRIPTION,",
+     "sbfl_slot": 4,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.30151134457776363,
+     "entropy": 0.0780029296875
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Lang-14",
+   "project": "Lang",
+   "k4": [
+    4,
+    1
+   ],
+   "source_sha256": "bbe33ef2a6cb19f1f4237defabdd342447eb2f829965937c1373fef969a39360",
+   "window": [
+    {
+     "code": "if (cs1 == cs2) {",
+     "sbfl_slot": 1,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.24253562503633297,
+     "entropy": 0.26025390625
+    },
+    {
+     "code": "return true;",
+     "sbfl_slot": 2,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.24253562503633297,
+     "entropy": 0.01788330078125
+    },
+    {
+     "code": "if (cs1 == null || cs2 == null) {",
+     "sbfl_slot": 3,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.24253562503633297,
+     "entropy": 0.058929443359375
+    },
+    {
+     "code": "return cs1.equals(cs2);",
+     "sbfl_slot": 4,
+     "rerank_slot": 1,
+     "buggy": true,
+     "sus": 0.24253562503633297,
+     "entropy": 1.5244140625
+    }
+   ],
+   "outcome": "rerank_only"
+  },
+  {
+   "bug": "Lang-34",
+   "project": "Lang",
+   "k4": [
+    99,
+    99
+   ],
+   "source_sha256": "8a6cc16dfe1e4b3d33c52e105665d8d65573e2bd5b59330f79dc015ba1813dca",
+   "window": [
+    {
+     "code": "buffer.append(arrayStart);",
+     "sbfl_slot": 1,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.8819171036881969,
+     "entropy": 0.21923828125
+    },
+    {
+     "code": "int length = Array.getLength(array);",
+     "sbfl_slot": 2,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.8819171036881969,
+     "entropy": 0.232666015625
+    },
+    {
+     "code": "for (int i = 0; i < length; i++) {",
+     "sbfl_slot": 3,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.8819171036881969,
+     "entropy": 0.08074951171875
+    },
+    {
+     "code": "Object item = Array.get(array, i);",
+     "sbfl_slot": 4,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.8819171036881969,
+     "entropy": 0.004550933837890625
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Mockito-15",
+   "project": "Mockito",
+   "k4": [
+    99,
+    99
+   ],
+   "source_sha256": "18d83befc306e25c568432e69d78a7ef466fd5d92a1a0f1e426ea828d01aa667",
+   "window": [
+    {
+     "code": "return new OngoingInjecter() {",
+     "sbfl_slot": 1,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.2182178902359924,
+     "entropy": 0.033843994140625
+    },
+    {
+     "code": "public class FinalMockCandidateFilter implements MockCandidateFilter {",
+     "sbfl_slot": 2,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.21320071635561041,
+     "entropy": 1.7060546875
+    },
+    {
+     "code": "if(mocks.size() == 1) {",
+     "sbfl_slot": 3,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.21320071635561041,
+     "entropy": 1.4794921875
+    },
+    {
+     "code": "final Object matchingMock = mocks.iterator().next();",
+     "sbfl_slot": 4,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.21320071635561041,
+     "entropy": 0.081787109375
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Closure-23",
+   "project": "Closure",
+   "k4": [
+    8,
+    8
+   ],
+   "source_sha256": "49a28f35d8278d5d77a2413b7d4a144e441c508c4d0d11254a7f820a4eb31ad2",
+   "window": [
+    {
+     "code": "if (!right.isNumber()) {",
+     "sbfl_slot": 1,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 1.0,
+     "entropy": 0.9482421875
+    },
+    {
+     "code": "double index = right.getDouble();",
+     "sbfl_slot": 2,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 1.0,
+     "entropy": 0.31103515625
+    },
+    {
+     "code": "int intIndex = (int) index;",
+     "sbfl_slot": 3,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 1.0,
+     "entropy": 0.30712890625
+    },
+    {
+     "code": "if (intIndex != index) {",
+     "sbfl_slot": 4,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 1.0,
+     "entropy": 0.8095703125
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Closure-41",
+   "project": "Closure",
+   "k4": [
+    99,
+    99
+   ],
+   "source_sha256": "631b742f96084bf9d74bd5f69e262104480be48fe225205abb749d8f7540a556",
+   "window": [
+    {
+     "code": "parameterType = oldParameterType.getJSType();",
+     "sbfl_slot": 1,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.10259783520851541,
+     "entropy": 0.10565185546875
+    },
+    {
+     "code": "isOptionalParam = oldParameterType.isOptionalArg();",
+     "sbfl_slot": 2,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.10259783520851541,
+     "entropy": 0.34228515625
+    },
+    {
+     "code": "isVarArgs = oldParameterType.isVarArgs();",
+     "sbfl_slot": 3,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.10259783520851541,
+     "entropy": 0.0557861328125
+    },
+    {
+     "code": "fnType.setPrototypeBasedOn(baseType);",
+     "sbfl_slot": 4,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.09171267607736146,
+     "entropy": 1.169921875
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Closure-115",
+   "project": "Closure",
+   "k4": [
+    1,
+    1
+   ],
+   "source_sha256": "08e477e43d923852dce8917447231f38a5b586778dedf7a6ffd82bb934b7a9b1",
+   "window": [
+    {
+     "code": "return CanInlineResult.NO;",
+     "sbfl_slot": 1,
+     "rerank_slot": 3,
+     "buggy": true,
+     "sus": 0.7905694150420948,
+     "entropy": 0.0228271484375
+    },
+    {
+     "code": "if (hasSideEffects && NodeUtil.canBeSideEffected(cArg)) {",
+     "sbfl_slot": 2,
+     "rerank_slot": 1,
+     "buggy": true,
+     "sus": 0.2839809171235324,
+     "entropy": 1.3232421875
+    },
+    {
+     "code": "if (cArg != null) {",
+     "sbfl_slot": 3,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.2795084971874737,
+     "entropy": 0.86279296875
+    },
+    {
+     "code": "if (fnParam != null) {",
+     "sbfl_slot": 4,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.25819888974716115,
+     "entropy": 0.282470703125
+    }
+   ],
+   "outcome": "both"
+  },
+  {
+   "bug": "Math-74",
+   "project": "Math",
+   "k4": [
+    1,
+    1
+   ],
+   "source_sha256": "2a3ecf740d951686a87c1eddf8897d466e2f3fa9f56495b5f5d922211ccd5be5",
+   "window": [
+    {
+     "code": "scale = new double[y0.length];",
+     "sbfl_slot": 1,
+     "rerank_slot": 4,
+     "buggy": true,
+     "sus": 0.1543033499620919,
+     "entropy": 0.64892578125
+    },
+    {
+     "code": "java.util.Arrays.fill(scale, scalAbsoluteTolerance);",
+     "sbfl_slot": 2,
+     "rerank_slot": 1,
+     "buggy": true,
+     "sus": 0.1543033499620919,
+     "entropy": 1.7099609375
+    },
+    {
+     "code": "handler.handleStep(interpolator, lastStep);",
+     "sbfl_slot": 3,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.1543033499620919,
+     "entropy": 1.20703125
+    },
+    {
+     "code": "interpolator.storeTime(stepStart + stepSize);",
+     "sbfl_slot": 4,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.15249857033260467,
+     "entropy": 0.99365234375
+    }
+   ],
+   "outcome": "both"
+  },
+  {
+   "bug": "Closure-2",
+   "project": "Closure",
+   "k4": [
+    2,
+    1
+   ],
+   "source_sha256": "bf76891dab52779895948abc04a25a97e4187d02494f8fb285b22f53ceb71fca",
+   "window": [
+    {
+     "code": "ObjectType implicitProto = interfaceType.getImplicitPrototype();",
+     "sbfl_slot": 1,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.14002800840280097,
+     "entropy": 0.255859375
+    },
+    {
+     "code": "currentPropertyNames = implicitProto.getOwnPropertyNames();",
+     "sbfl_slot": 2,
+     "rerank_slot": 1,
+     "buggy": true,
+     "sus": 0.14002800840280097,
+     "entropy": 1.509765625
+    },
+    {
+     "code": "HashMap<String, ObjectType> properties",
+     "sbfl_slot": 3,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.14002800840280097,
+     "entropy": 0.0943603515625
+    },
+    {
+     "code": "HashMap<String, ObjectType> currentProperties",
+     "sbfl_slot": 4,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.14002800840280097,
+     "entropy": 0.1937255859375
+    }
+   ],
+   "outcome": "rerank_only"
+  },
+  {
+   "bug": "Lang-55",
+   "project": "Lang",
+   "k4": [
+    7,
+    7
+   ],
+   "source_sha256": "97826ed41975e193f993a1bddb1ed1d5911c3da5065104c3e0a240e002a4ede6",
+   "window": [
+    {
+     "code": "stopTime = System.currentTimeMillis();",
+     "sbfl_slot": 1,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.7071067811865475,
+     "entropy": 0.315185546875
+    },
+    {
+     "code": "this.runningState = STATE_SUSPENDED;",
+     "sbfl_slot": 2,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.7071067811865475,
+     "entropy": 0.009002685546875
+    },
+    {
+     "code": "}",
+     "sbfl_slot": 3,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.7071067811865475,
+     "entropy": 0.055755615234375
+    },
+    {
+     "code": "if(this.runningState != STATE_RUNNING) {",
+     "sbfl_slot": 4,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.5773502691896258,
+     "entropy": 0.01055145263671875
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Closure-38",
+   "project": "Closure",
+   "k4": [
+    7,
+    7
+   ],
+   "source_sha256": "cb81cd2158ee264af3a496acccb19bb789df31fee3ef6e2c655b5aba60f79072",
+   "window": [
+    {
+     "code": "add(String.valueOf(x));",
+     "sbfl_slot": 1,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.16012815380508713,
+     "entropy": 0.61279296875
+    },
+    {
+     "code": "add(\",\");",
+     "sbfl_slot": 2,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.04615111539940458,
+     "entropy": 2.091796875
+    },
+    {
+     "code": "maybeLineBreak();",
+     "sbfl_slot": 3,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.04615111539940458,
+     "entropy": 0.208984375
+    },
+    {
+     "code": "}",
+     "sbfl_slot": 4,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.04615111539940458,
+     "entropy": 0.0882568359375
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Closure-117",
+   "project": "Closure",
+   "k4": [
+    8,
+    8
+   ],
+   "source_sha256": "d3b45f5346dd9cc5150455536d8821244803b471fc80fe5ea99c75be41492f2c",
+   "window": [
+    {
+     "code": "return objectType.toString() + \".\" + propName;",
+     "sbfl_slot": 1,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.10540925533894598,
+     "entropy": 0.9072265625
+    },
+    {
+     "code": "ObjectType objectType = getJSType(n.getFirstChild()).dereference();",
+     "sbfl_slot": 2,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.06622661785325219,
+     "entropy": 0.5185546875
+    },
+    {
+     "code": "if (objectType != null) {",
+     "sbfl_slot": 3,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.06622661785325219,
+     "entropy": 0.173095703125
+    },
+    {
+     "code": "String propName = n.getLastChild().getString();",
+     "sbfl_slot": 4,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.06622661785325219,
+     "entropy": 0.13720703125
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Closure-48",
+   "project": "Closure",
+   "k4": [
+    99,
+    99
+   ],
+   "source_sha256": "8906484036ee8d17b74cbfe96db5034a569c2de4e86496d6cfeb2f9ea51f17ab",
+   "window": [
+    {
+     "code": "NodeTraversal.traverse(compiler, functionNode.getLastChild(),",
+     "sbfl_slot": 1,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.018405254345807757,
+     "entropy": 1.1162109375
+    },
+    {
+     "code": "JSType type = functionNode.getJSType();",
+     "sbfl_slot": 2,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.012830005981991683,
+     "entropy": 0.361083984375
+    },
+    {
+     "code": "if (type != null && type.isFunctionType()) {",
+     "sbfl_slot": 3,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.012830005981991683,
+     "entropy": 0.30224609375
+    },
+    {
+     "code": "FunctionType fnType = type.toMaybeFunctionType();",
+     "sbfl_slot": 4,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.012830005981991683,
+     "entropy": 0.2186279296875
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Math-32",
+   "project": "Math",
+   "k4": [
+    2,
+    1
+   ],
+   "source_sha256": "9d72ce3a6aa2848aa31c5788dd96236683d5c18401324dc55305a289dac3bc44",
+   "window": [
+    {
+     "code": "final BSPTree<Euclidean2D> tree = getTree(false);",
+     "sbfl_slot": 1,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 1.0,
+     "entropy": 0.98291015625
+    },
+    {
+     "code": "if ((Boolean) tree.getAttribute()) {",
+     "sbfl_slot": 2,
+     "rerank_slot": 1,
+     "buggy": true,
+     "sus": 1.0,
+     "entropy": 3.626953125
+    },
+    {
+     "code": "return null;",
+     "sbfl_slot": 3,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 1.0,
+     "entropy": 0.290283203125
+    },
+    {
+     "code": "super();",
+     "sbfl_slot": 4,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.4082482904638631,
+     "entropy": 0.4697265625
+    }
+   ],
+   "outcome": "rerank_only"
+  },
+  {
+   "bug": "Lang-48",
+   "project": "Lang",
+   "k4": [
+    2,
+    2
+   ],
+   "source_sha256": "f125ec31cf1d2842fa4ccb54e099721528876d96da20a8958c0572059337cd0f",
+   "window": [
+    {
+     "code": "return this;",
+     "sbfl_slot": 1,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.25,
+     "entropy": 0.74755859375
+    },
+    {
+     "code": "isEquals = lhs.equals(rhs);",
+     "sbfl_slot": 2,
+     "rerank_slot": 2,
+     "buggy": true,
+     "sus": 0.22360679774997896,
+     "entropy": 0.402587890625
+    },
+    {
+     "code": "if (isEquals == false) {",
+     "sbfl_slot": 3,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.14744195615489714,
+     "entropy": 0.286376953125
+    },
+    {
+     "code": "if (lhs == rhs) {",
+     "sbfl_slot": 4,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.14744195615489714,
+     "entropy": 0.27197265625
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Closure-120",
+   "project": "Closure",
+   "k4": [
+    99,
+    99
+   ],
+   "source_sha256": "dbab187db29dcbc546b65ebc6871cd6264ea771d65e38f9d5d294104bfe3b229",
+   "window": [
+    {
+     "code": "behavior.afterExitScope(t, new ReferenceMapWrapper(referenceMap));",
+     "sbfl_slot": 1,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.031686212526223896,
+     "entropy": 0.958984375
+    },
+    {
+     "code": "NodeTraversal.traverseRoots(",
+     "sbfl_slot": 2,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.02912346855536793,
+     "entropy": 0.68994140625
+    },
+    {
+     "code": "}",
+     "sbfl_slot": 3,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.02912346855536793,
+     "entropy": 0.06658935546875
+    },
+    {
+     "code": "compiler.updateGlobalVarReferences(referenceMap, t.getScopeRoot());",
+     "sbfl_slot": 4,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.028759865427152538,
+     "entropy": 1.287109375
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Chart-4",
+   "project": "Chart",
+   "k4": [
+    21,
+    21
+   ],
+   "source_sha256": "97d988af8b07ac6b776c068781f03e9ee6c23146846977acaa0a24dc6941c91c",
+   "window": [
+    {
+     "code": "result = Range.combine(result,",
+     "sbfl_slot": 1,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 1.0,
+     "entropy": 0.051055908203125
+    },
+    {
+     "code": "result = getRenderer();",
+     "sbfl_slot": 2,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.816496580927726,
+     "entropy": 1.8544921875
+    },
+    {
+     "code": "return getRenderer(0);",
+     "sbfl_slot": 3,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.6382847385042254,
+     "entropy": 0.450439453125
+    },
+    {
+     "code": "result = (XYItemRenderer) this.renderers.get(index);",
+     "sbfl_slot": 4,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.5310850045437943,
+     "entropy": 0.286865234375
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Lang-56",
+   "project": "Lang",
+   "k4": [
+    99,
+    99
+   ],
+   "source_sha256": "08c2449ce5bd13b5d10d12a5240952216b4e83ea07def31e789761da6b4b2bd9",
+   "window": [
+    {
+     "code": "return getInstance(pattern, null, null);",
+     "sbfl_slot": 1,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.3333333333333333,
+     "entropy": 0.0156097412109375
+    },
+    {
+     "code": "if (obj instanceof FastDateFormat == false) {",
+     "sbfl_slot": 2,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.2886751345948129,
+     "entropy": 1.705078125
+    },
+    {
+     "code": "FastDateFormat other = (FastDateFormat) obj;",
+     "sbfl_slot": 3,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.2886751345948129,
+     "entropy": 0.06866455078125
+    },
+    {
+     "code": "if (",
+     "sbfl_slot": 4,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.2886751345948129,
+     "entropy": 0.65234375
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Math-6",
+   "project": "Math",
+   "k4": [
+    10,
+    10
+   ],
+   "source_sha256": "45ade4c07ed5e9abc5b97e6544961dd4e02d219959db5df8bdf7bce4223b2ad9",
+   "window": [
+    {
+     "code": "this(rel, abs, lineRel, lineAbs, null);",
+     "sbfl_slot": 1,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.1336306209562122,
+     "entropy": 0.1572265625
+    },
+    {
+     "code": "}",
+     "sbfl_slot": 2,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.1336306209562122,
+     "entropy": 0.0010995864868164062
+    },
+    {
+     "code": "double t = 2 * (fX + fX2 - 2 * fVal);",
+     "sbfl_slot": 3,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.1336306209562122,
+     "entropy": 1.251953125
+    },
+    {
+     "code": "double temp = fX - fVal - delta;",
+     "sbfl_slot": 4,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.1336306209562122,
+     "entropy": 1.16015625
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Lang-6",
+   "project": "Lang",
+   "k4": [
+    7,
+    7
+   ],
+   "source_sha256": "92c79136b2cbc25c08fa63cc5a614b79d9739e560f8c1bae455d666da9ea87fc",
+   "window": [
+    {
+     "code": "CharSequenceTranslator[] newArray = new CharSequenceTranslator[translators.length + 1];",
+     "sbfl_slot": 1,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.5,
+     "entropy": 0.09942626953125
+    },
+    {
+     "code": "newArray[0] = this;",
+     "sbfl_slot": 2,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.5,
+     "entropy": 0.640625
+    },
+    {
+     "code": "System.arraycopy(translators, 0, newArray, 1, translators.length);",
+     "sbfl_slot": 3,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.5,
+     "entropy": 0.04443359375
+    },
+    {
+     "code": "return new AggregateTranslator(newArray);",
+     "sbfl_slot": 4,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.5,
+     "entropy": 1.26171875
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Math-69",
+   "project": "Math",
+   "k4": [
+    12,
+    12
+   ],
+   "source_sha256": "b5ee4f228675d676040a069e65c0e7ebe9897470f33fce94be008099d7fe63b3",
+   "window": [
+    {
+     "code": "this(new BlockRealMatrix(data));",
+     "sbfl_slot": 1,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 1.0,
+     "entropy": 1.1640625
+    },
+    {
+     "code": "}",
+     "sbfl_slot": 2,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 1.0,
+     "entropy": 0.0198516845703125
+    },
+    {
+     "code": "TDistribution tDistribution = new TDistributionImpl(nObs - 2);",
+     "sbfl_slot": 3,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.5345224838248488,
+     "entropy": 1.3837890625
+    },
+    {
+     "code": "int nVars = correlationMatrix.getColumnDimension();",
+     "sbfl_slot": 4,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.5345224838248488,
+     "entropy": 0.07659912109375
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Mockito-3",
+   "project": "Mockito",
+   "k4": [
+    4,
+    3
+   ],
+   "source_sha256": "f5ebda76d10d87eb244fb512edde20b518d60d913e166c00fd6962e9f48a7237",
+   "window": [
+    {
+     "code": "if (m instanceof CapturesArguments) {",
+     "sbfl_slot": 1,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.3985266984930429,
+     "entropy": 0.005458831787109375
+    },
+    {
+     "code": "int indexOfVararg = invocation.getRawArguments().length - 1;",
+     "sbfl_slot": 2,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.3927922024247863,
+     "entropy": 0.64990234375
+    },
+    {
+     "code": "for (int position = 0; position < indexOfVararg; position++) {",
+     "sbfl_slot": 3,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.3927922024247863,
+     "entropy": 0.319580078125
+    },
+    {
+     "code": "for (int position = indexOfVararg; position < matchers.size(); position++) {",
+     "sbfl_slot": 4,
+     "rerank_slot": 3,
+     "buggy": true,
+     "sus": 0.3927922024247863,
+     "entropy": 0.254638671875
+    }
+   ],
+   "outcome": "neither"
+  },
+  {
+   "bug": "Mockito-7",
+   "project": "Mockito",
+   "k4": [
+    99,
+    99
+   ],
+   "source_sha256": "3d54f0259df81a8a163e9e7d362d14c7bcc291ef876618a74fefd0f0e8530715",
+   "window": [
+    {
+     "code": "if (genericReturnType instanceof TypeVariable) {",
+     "sbfl_slot": 1,
+     "rerank_slot": 3,
+     "buggy": false,
+     "sus": 0.2672612419124244,
+     "entropy": 0.03546142578125
+    },
+    {
+     "code": "return new TypeVariableReturnType(this, method.getTypeParameters(), (TypeVariable) genericReturnType);",
+     "sbfl_slot": 2,
+     "rerank_slot": 2,
+     "buggy": false,
+     "sus": 0.2672612419124244,
+     "entropy": 0.2347412109375
+    },
+    {
+     "code": "if (genericReturnType instanceof ParameterizedType) {",
+     "sbfl_slot": 3,
+     "rerank_slot": 4,
+     "buggy": false,
+     "sus": 0.2182178902359924,
+     "entropy": 0.0111846923828125
+    },
+    {
+     "code": "Type type = this.contextualActualTypeParameters.get(typeParameter);",
+     "sbfl_slot": 4,
+     "rerank_slot": 1,
+     "buggy": false,
+     "sus": 0.20851441405707477,
+     "entropy": 2.322265625
+    }
+   ],
+   "outcome": "neither"
+  }
+ ],
+ "sources": {
+  "paper": "https://arxiv.org/abs/2404.15236",
+  "artifact": "https://doi.org/10.5281/zenodo.10851256"
+ },
+ "data_sha256": "07ab51dd700b7e8359ab02ec331fefe9629b730134ab2ef2dd887528ecc2d5b4"
+}

@@ -1,0 +1,12 @@
+{
+ "ran": true,
+ "exit_code": 0,
+ "outputs": [
+  "results/extension/summary.json",
+  "results/extension/per_bug.jsonl",
+  "results/extension/progress.jsonl",
+  "results/extension/released-full-receipt.json.gz"
+ ],
+ "finished": "2026-12-01T20:32:00+0530",
+ "summary_sha256": "7a06ff3ed012b4cf77b7e8b1c3db12a8fd6ddacaf46deafb2cd145004925d5c8"
+}

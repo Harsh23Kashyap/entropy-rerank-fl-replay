@@ -1,0 +1,4 @@
+{"t": 1796134952.6312551, "event": "start", "dev_bugs": 70, "fidelity_doc_sha256": "ac9c7ab77fbc8b1ca31177d1a0908f40d707f19ef516310cb67fbc2be9df6d82"}
+{"t": 1796134985.584419, "event": "start", "dev_bugs": 70, "fidelity_doc_sha256": "ac9c7ab77fbc8b1ca31177d1a0908f40d707f19ef516310cb67fbc2be9df6d82"}
+{"t": 1796135001.339794, "event": "start", "dev_bugs": 70, "fidelity_doc_sha256": "ac9c7ab77fbc8b1ca31177d1a0908f40d707f19ef516310cb67fbc2be9df6d82"}
+{"t": 1796135007.265685, "event": "done", "agreement": true, "ordering": {"top1": false, "top3": true, "top5": false}}

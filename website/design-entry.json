@@ -1,0 +1,9 @@
+{
+ "slug": "study-074",
+ "institution": "Carnegie Mellon University",
+ "area": "software engineering: automated program repair",
+ "accent": "#dd7300",
+ "type_pairing": "Avenir Next headings and text / Menlo quoted code and figures",
+ "archetype": "suspect-list bench split: question, paper and finding beside one bug's four suspect lines ranked twice",
+ "signature": "rank-swap wire: each suspect line drawn as a wire from its SBFL slot to its re-ranked slot, the buggy line's wire the only amber one"
+}

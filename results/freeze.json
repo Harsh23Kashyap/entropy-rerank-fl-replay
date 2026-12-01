@@ -1,0 +1,15 @@
+{
+ "label": "protocol",
+ "sealed_at": "2026-12-01T19:59:32+0530",
+ "files": {
+  "PROTOCOL.md": "2734c027d5530d602cfcb7e061d82b4c6336de2cd5e03356b13e8360846b59e5",
+  "environment/inputs-manifest.json": "d4f0154f860374b2f6526f6356e8ea2a35794dcbd562bcebb7496b84b2d75a79",
+  "environment/pyproject.toml": "cc58b1c6d2999ce10ba252014ae930f6a1af59a335de4cd56d8040b8321399bf",
+  "environment/uv.lock": "68f4f685093591388712d6f6eb8de5d3b843dbc2813bdadd4787a57da95dd495",
+  "private/third_party/entropy-apr-replication-partial/analysis_notebooks/rq1_fl.py": "31fc790717da9a0620d7fdedad63c53cbc1e27c6357d72b9bcfb2d252f3b75b8",
+  "scripts/released_driver.py": "50fede8f9f3f77e855cb21f3b17d4c68db2ec2dc7cf332a14bd05d480c8f7596",
+  "scripts/run_extension.py": "0cf365f389d1b644557e4eb890d198ccca4188fcf7bb26f57d11a028290a3b48",
+  "src/fl_replay.py": "9e5b4fc258275d0106f7db76523d975c2f9f9b1c0203930420447be3d927eb14",
+  "tests/test_fl_replay.py": "e43d1a3becf7e710013ca207a672e18efe135b70f759c662ee64de4e0ec34e5b"
+ }
+}

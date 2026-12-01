@@ -1,0 +1,244 @@
+{
+ "pairs": [
+  {
+   "name": "light t1 on bg",
+   "fg": "#1d1f24",
+   "bg": "#fbfbf9",
+   "kind": "text"
+  },
+  {
+   "name": "light t2 on bg",
+   "fg": "#4a4f58",
+   "bg": "#fbfbf9",
+   "kind": "text"
+  },
+  {
+   "name": "light t3 on bg",
+   "fg": "#5f646d",
+   "bg": "#fbfbf9",
+   "kind": "text"
+  },
+  {
+   "name": "light acct on bg",
+   "fg": "#9a4a00",
+   "bg": "#fbfbf9",
+   "kind": "text"
+  },
+  {
+   "name": "light acc on bg",
+   "fg": "#c96500",
+   "bg": "#fbfbf9",
+   "kind": "ui"
+  },
+  {
+   "name": "light neu on bg",
+   "fg": "#6b707a",
+   "bg": "#fbfbf9",
+   "kind": "ui"
+  },
+  {
+   "name": "light t1 on surf",
+   "fg": "#1d1f24",
+   "bg": "#f0f1ef",
+   "kind": "text"
+  },
+  {
+   "name": "light t2 on surf",
+   "fg": "#4a4f58",
+   "bg": "#f0f1ef",
+   "kind": "text"
+  },
+  {
+   "name": "light t3 on surf",
+   "fg": "#5f646d",
+   "bg": "#f0f1ef",
+   "kind": "text"
+  },
+  {
+   "name": "light acct on surf",
+   "fg": "#9a4a00",
+   "bg": "#f0f1ef",
+   "kind": "text"
+  },
+  {
+   "name": "light acc on surf",
+   "fg": "#c96500",
+   "bg": "#f0f1ef",
+   "kind": "ui"
+  },
+  {
+   "name": "light neu on surf",
+   "fg": "#6b707a",
+   "bg": "#f0f1ef",
+   "kind": "ui"
+  },
+  {
+   "name": "light button text on primary",
+   "fg": "#fbfbf9",
+   "bg": "#1d1f24",
+   "kind": "text"
+  },
+  {
+   "name": "dark t1 on bg",
+   "fg": "#e8e9ec",
+   "bg": "#15171c",
+   "kind": "text"
+  },
+  {
+   "name": "dark t2 on bg",
+   "fg": "#b6bac2",
+   "bg": "#15171c",
+   "kind": "text"
+  },
+  {
+   "name": "dark t3 on bg",
+   "fg": "#969ba5",
+   "bg": "#15171c",
+   "kind": "text"
+  },
+  {
+   "name": "dark acct on bg",
+   "fg": "#f0a04b",
+   "bg": "#15171c",
+   "kind": "text"
+  },
+  {
+   "name": "dark acc on bg",
+   "fg": "#dd7300",
+   "bg": "#15171c",
+   "kind": "ui"
+  },
+  {
+   "name": "dark neu on bg",
+   "fg": "#8d929c",
+   "bg": "#15171c",
+   "kind": "ui"
+  },
+  {
+   "name": "dark t1 on surf",
+   "fg": "#e8e9ec",
+   "bg": "#1e2128",
+   "kind": "text"
+  },
+  {
+   "name": "dark t2 on surf",
+   "fg": "#b6bac2",
+   "bg": "#1e2128",
+   "kind": "text"
+  },
+  {
+   "name": "dark t3 on surf",
+   "fg": "#969ba5",
+   "bg": "#1e2128",
+   "kind": "text"
+  },
+  {
+   "name": "dark acct on surf",
+   "fg": "#f0a04b",
+   "bg": "#1e2128",
+   "kind": "text"
+  },
+  {
+   "name": "dark acc on surf",
+   "fg": "#dd7300",
+   "bg": "#1e2128",
+   "kind": "ui"
+  },
+  {
+   "name": "dark neu on surf",
+   "fg": "#8d929c",
+   "bg": "#1e2128",
+   "kind": "ui"
+  },
+  {
+   "name": "dark button text on primary",
+   "fg": "#15171c",
+   "bg": "#e8e9ec",
+   "kind": "text"
+  },
+  {
+   "name": "light t1 on surf-2",
+   "fg": "#1d1f24",
+   "bg": "#e7e8e5",
+   "kind": "text"
+  },
+  {
+   "name": "light t2 on surf-2",
+   "fg": "#4a4f58",
+   "bg": "#e7e8e5",
+   "kind": "text"
+  },
+  {
+   "name": "light t3 on surf-2",
+   "fg": "#5f646d",
+   "bg": "#e7e8e5",
+   "kind": "text"
+  },
+  {
+   "name": "light acct on surf-2",
+   "fg": "#9a4a00",
+   "bg": "#e7e8e5",
+   "kind": "text"
+  },
+  {
+   "name": "light acc on surf-2",
+   "fg": "#c96500",
+   "bg": "#e7e8e5",
+   "kind": "ui"
+  },
+  {
+   "name": "light neu on surf-2",
+   "fg": "#6b707a",
+   "bg": "#e7e8e5",
+   "kind": "ui"
+  },
+  {
+   "name": "light button hover text",
+   "fg": "#fbfbf9",
+   "bg": "#4a4f58",
+   "kind": "text"
+  },
+  {
+   "name": "dark t1 on surf-2",
+   "fg": "#e8e9ec",
+   "bg": "#272b33",
+   "kind": "text"
+  },
+  {
+   "name": "dark t2 on surf-2",
+   "fg": "#b6bac2",
+   "bg": "#272b33",
+   "kind": "text"
+  },
+  {
+   "name": "dark t3 on surf-2",
+   "fg": "#969ba5",
+   "bg": "#272b33",
+   "kind": "text"
+  },
+  {
+   "name": "dark acct on surf-2",
+   "fg": "#f0a04b",
+   "bg": "#272b33",
+   "kind": "text"
+  },
+  {
+   "name": "dark acc on surf-2",
+   "fg": "#dd7300",
+   "bg": "#272b33",
+   "kind": "ui"
+  },
+  {
+   "name": "dark neu on surf-2",
+   "fg": "#8d929c",
+   "bg": "#272b33",
+   "kind": "ui"
+  },
+  {
+   "name": "dark button hover text",
+   "fg": "#15171c",
+   "bg": "#b6bac2",
+   "kind": "text"
+  }
+ ]
+}

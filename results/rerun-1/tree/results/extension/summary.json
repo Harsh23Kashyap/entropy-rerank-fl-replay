@@ -1,0 +1,245 @@
+{
+ "cohort": {
+  "rule": "held-out bugs sorted by sha256('cohort-v1:<id>'), first 250",
+  "n": 250,
+  "empty_entropy_files": 96,
+  "no_buggy_line_flagged": 49
+ },
+ "primary_top1_k4": {
+  "sbfl": 19,
+  "rerank": 32,
+  "sbfl_only": 5,
+  "rerank_only": 18,
+  "mcnemar_p": 0.010622024536132812,
+  "diff": 0.052,
+  "ci95": [
+   0.014958028547918362,
+   0.08904197145208163
+  ]
+ },
+ "mechanism_within_window_auc_k4": {
+  "windows": 52,
+  "mean": 0.75,
+  "ci95": [
+   0.6634615384615384,
+   0.8269230769230769
+  ]
+ },
+ "verdict": "supported",
+ "per_project_top1_k4": {
+  "Chart": {
+   "sbfl": 1,
+   "rerank": 2,
+   "sbfl_only": 1,
+   "rerank_only": 2,
+   "mcnemar_p": 1.0,
+   "diff": 0.0625,
+   "ci95": [
+    -0.14745056583156924,
+    0.27245056583156924
+   ]
+  },
+  "Closure": {
+   "sbfl": 7,
+   "rerank": 12,
+   "sbfl_only": 2,
+   "rerank_only": 7,
+   "mcnemar_p": 0.1796875,
+   "diff": 0.058823529411764705,
+   "ci95": [
+    -0.009211968227283554,
+    0.12685902705081298
+   ]
+  },
+  "Lang": {
+   "sbfl": 1,
+   "rerank": 4,
+   "sbfl_only": 0,
+   "rerank_only": 3,
+   "mcnemar_p": 0.25,
+   "diff": 0.07142857142857142,
+   "ci95": [
+    -0.006458807597625474,
+    0.1493159504547683
+   ]
+  },
+  "Math": {
+   "sbfl": 7,
+   "rerank": 11,
+   "sbfl_only": 1,
+   "rerank_only": 5,
+   "mcnemar_p": 0.21875,
+   "diff": 0.05714285714285714,
+   "ci95": [
+    -0.010122540978194865,
+    0.12440825526390914
+   ]
+  },
+  "Mockito": {
+   "sbfl": 3,
+   "rerank": 2,
+   "sbfl_only": 1,
+   "rerank_only": 0,
+   "mcnemar_p": 1.0,
+   "diff": -0.05263157894736842,
+   "ci95": [
+    -0.15303625645635804,
+    0.04777309856162122
+   ]
+  },
+  "Time": {
+   "sbfl": 0,
+   "rerank": 1,
+   "sbfl_only": 0,
+   "rerank_only": 1,
+   "mcnemar_p": 1.0,
+   "diff": 0.05555555555555555,
+   "ci95": [
+    -0.050263479626190516,
+    0.16137459073730162
+   ]
+  }
+ },
+ "projects_with_opposite_sign": 1,
+ "project_flag": false,
+ "secondary": {
+  "k4": {
+   "top1": {
+    "sbfl": 19,
+    "rerank": 32,
+    "sbfl_only": 5,
+    "rerank_only": 18,
+    "mcnemar_p": 0.010622024536132812,
+    "diff": 0.052,
+    "ci95": [
+     0.014958028547918362,
+     0.08904197145208163
+    ]
+   },
+   "top3": {
+    "sbfl": 46,
+    "rerank": 53,
+    "sbfl_only": 1,
+    "rerank_only": 8,
+    "mcnemar_p": 0.0390625,
+    "diff": 0.028,
+    "ci95": [
+     0.004737943688167212,
+     0.05126205631183279
+    ]
+   },
+   "top5": {
+    "sbfl": 59,
+    "rerank": 59,
+    "sbfl_only": 0,
+    "rerank_only": 0,
+    "mcnemar_p": 1.0,
+    "diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "k9": {
+   "top1": {
+    "sbfl": 19,
+    "rerank": 38,
+    "sbfl_only": 8,
+    "rerank_only": 27,
+    "mcnemar_p": 0.001878225477412343,
+    "diff": 0.076,
+    "ci95": [
+     0.03058564205526739,
+     0.1214143579447326
+    ]
+   },
+   "top3": {
+    "sbfl": 46,
+    "rerank": 64,
+    "sbfl_only": 5,
+    "rerank_only": 23,
+    "mcnemar_p": 0.0009122341871261597,
+    "diff": 0.072,
+    "ci95": [
+     0.031486828222687196,
+     0.11251317177731279
+    ]
+   },
+   "top5": {
+    "sbfl": 59,
+    "rerank": 75,
+    "sbfl_only": 3,
+    "rerank_only": 19,
+    "mcnemar_p": 0.0008554458618164062,
+    "diff": 0.064,
+    "ci95": [
+     0.02809380187342249,
+     0.09990619812657751
+    ]
+   }
+  },
+  "random_shuffle_expected_top1_k4": 18.583333333333336,
+  "full_scale_table2_replay": {
+   "bugs_with_entropy_file": 368,
+   "find_top": [
+    {
+     "1": 24,
+     "3": 61,
+     "5": 94
+    },
+    369
+   ],
+   "released_rules_filter5_with_constants": {
+    "sus_shadowed": {
+     "1": 3,
+     "3": 222,
+     "5": 220
+    },
+    "rerank": {
+     "1": 28,
+     "3": 65,
+     "5": 75
+    }
+   },
+   "released_rules_filter5_without_constants": {
+    "sus_shadowed": {
+     "1": 5,
+     "3": 228,
+     "5": 228
+    },
+    "rerank": {
+     "1": 30,
+     "3": 71,
+     "5": 83
+    }
+   },
+   "released_rules_filter10_with_constants": {
+    "sus_shadowed": {
+     "1": 3,
+     "3": 222,
+     "5": 220
+    },
+    "rerank": {
+     "1": 27,
+     "3": 60,
+     "5": 80
+    }
+   },
+   "released_rules_filter10_without_constants": {
+    "sus_shadowed": {
+     "1": 5,
+     "3": 228,
+     "5": 228
+    },
+    "rerank": {
+     "1": 29,
+     "3": 66,
+     "5": 88
+    }
+   },
+   "released_script_stdout": "== find_top score_sbfl\ntop 1: 24\ntop 3: 61\ntop 5: 94\n\nvariance of sus_list: 0.0380007175463531\n\n== entropy_only filter 5\nvariance of sus_list: 0.06490760745459798\n\ntop-1 entropy:             25, top-3 entropy:             61, top 5 entropy:             76\n== rerank filter 5\nvariance of sus_list: 0.06490760745459798\n\ntop-1 fl_scores/score_sbfl:          3, top-3 fl_scores/score_sbfl:          222, top 5 fl_scores/score_sbfl:          220\n\ntop-1 fl_scores/score_sbfl--entropy: 28, top-3 fl_scores/score_sbfl--entropy: 65, top 5 fl_scores/score_sbfl--entropy: 75\n== rerank filter 10\nvariance of sus_list: 0.06490760745459798\n\ntop-1 fl_scores/score_sbfl:          3, top-3 fl_scores/score_sbfl:          222, top 5 fl_scores/score_sbfl:          220\n\ntop-1 fl_scores/score_sbfl--entropy: 27, top-3 fl_scores/score_sbfl--entropy: 60, top 5 fl_scores/score_sbfl--entropy: 80\n",
+   "released_script_returncode": 0
+  }
+ }
+}

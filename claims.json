@@ -1,0 +1,170 @@
+{
+ "claims": [
+  {
+   "id": "C1",
+   "text": "On 250 held-out bugs, re-ranking the SBFL top 4 lines with the authors' released InCoder entropy put a buggy line first for 32 bugs (12.8%), against 19 bugs (7.6%) for the SBFL order on the same lines and scores.",
+   "label": "released-output replay; separately implemented local validation; clean rerun",
+   "evidence": [
+    "results/extension/summary.json#/cohort/n",
+    "results/extension/summary.json#/primary_top1_k4/rerank",
+    "results/extension/summary.json#/primary_top1_k4/sbfl",
+    "results/extension-validation.json#/recomputed",
+    "results/rerun.json#/matched"
+   ],
+   "display_values": [
+    "4",
+    "19",
+    "32",
+    "250",
+    "7.6",
+    "12.8"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "The paired difference is +5.2 percentage points (Wald 95% CI +1.5 to +8.9; exact McNemar p = 0.0106, from 18 against 5 discordant bugs).",
+   "label": "released-output replay; separately implemented local validation; clean rerun",
+   "evidence": [
+    "results/extension/summary.json#/primary_top1_k4/diff",
+    "results/extension/summary.json#/primary_top1_k4/ci95",
+    "results/extension/summary.json#/primary_top1_k4/mcnemar_p",
+    "results/extension/summary.json#/primary_top1_k4/rerank_only",
+    "results/extension/summary.json#/primary_top1_k4/sbfl_only",
+    "results/extension-validation.json#/recomputed"
+   ],
+   "display_values": [
+    "5",
+    "18",
+    "95",
+    "1.5",
+    "5.2",
+    "8.9",
+    "0.0106"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "The paper's Table II gap for this setting, 7.8 points, lies inside that interval.",
+   "label": "released-output replay; separately implemented local validation",
+   "evidence": [
+    "PROTOCOL.md#Primary endpoint",
+    "private/notes/reading-notes.md#Evaluation of the reproduced result (RQ1, Table II, p6)",
+    "results/extension/summary.json#/primary_top1_k4/ci95"
+   ],
+   "display_values": [
+    "7.8"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "Inside the 4-line window, buggy lines have higher released entropy than clean lines: mean AUC 0.75 over 52 windows (bootstrap 95% CI 0.663 to 0.827).",
+   "label": "released-output replay; clean rerun",
+   "evidence": [
+    "results/extension/summary.json#/mechanism_within_window_auc_k4",
+    "results/rerun.json#/tolerances"
+   ],
+   "display_values": [
+    "52",
+    "95",
+    "0.75",
+    "0.663",
+    "0.827"
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "Shuffling each 4-line window at random gives 18.6 expected Top-1 hits of 250, close to the SBFL order's 19.",
+   "label": "released-output replay; separately implemented local validation; clean rerun",
+   "evidence": [
+    "results/extension/summary.json#/secondary/random_shuffle_expected_top1_k4",
+    "results/extension/summary.json#/primary_top1_k4/sbfl"
+   ],
+   "display_values": [
+    "19",
+    "250",
+    "18.6"
+   ]
+  },
+  {
+   "id": "C6",
+   "text": "Only 105 of 250 cohort bugs can score for either method: 96 have an empty released entropy file and 49 flag no buggy line.",
+   "label": "released-output replay; separately implemented local validation; clean rerun",
+   "evidence": [
+    "results/extension/summary.json#/cohort/empty_entropy_files",
+    "results/extension/summary.json#/cohort/no_buggy_line_flagged",
+    "results/extension/per_bug.jsonl"
+   ],
+   "display_values": [
+    "49",
+    "96",
+    "105",
+    "250"
+   ]
+  },
+  {
+   "id": "C7",
+   "text": "The Top-1 difference is positive in 5 of 6 Defects4J projects and negative in Mockito (2 against 3 of 19 bugs); no single project reaches p below 0.05.",
+   "label": "released-output replay; separately implemented local validation; clean rerun",
+   "evidence": [
+    "results/extension/summary.json#/per_project_top1_k4",
+    "results/extension/summary.json#/projects_with_opposite_sign"
+   ],
+   "display_values": [
+    "2",
+    "3",
+    "5",
+    "6",
+    "19",
+    "0.05"
+   ]
+  },
+  {
+   "id": "C8",
+   "text": "At the 9-line window, Top-1 is 38 against 19 bugs of 250 (unadjusted p = 0.0019).",
+   "label": "released-output replay; separately implemented local validation; clean rerun",
+   "evidence": [
+    "results/extension/summary.json#/secondary/k9/top1"
+   ],
+   "display_values": [
+    "19",
+    "38",
+    "250",
+    "0.0019"
+   ]
+  },
+  {
+   "id": "C9",
+   "text": "Running the released script on the released files gives the same SBFL counts as Table II (24, 61 and 94 for Top-1, Top-3 and Top-5) but re-rank counts of 28, 65 and 75 against Table II's 55, 117 and 141; the released entropy files cover 368 of the paper's 395 bugs.",
+   "label": "released-output replay; actual local execution; separately implemented local validation; clean rerun",
+   "evidence": [
+    "results/extension/summary.json#/secondary/full_scale_table2_replay",
+    "results/extension/released-full-receipt.json.gz",
+    "private/notes/reading-notes.md#Evaluation of the reproduced result (RQ1, Table II, p6)"
+   ],
+   "display_values": [
+    "24",
+    "28",
+    "55",
+    "61",
+    "65",
+    "75",
+    "94",
+    "117",
+    "141",
+    "368",
+    "395"
+   ]
+  },
+  {
+   "id": "C10",
+   "text": "No entropy was computed here: a fresh InCoder 6.7B run is unrun on this laptop's CPU.",
+   "label": "unrun",
+   "evidence": [
+    "PROTOCOL.md#Unrun"
+   ],
+   "display_values": [
+    "6"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,167 @@
+{
+ "slice": "dev",
+ "dev_bugs": 70,
+ "bug_ids": [
+  "Chart-15",
+  "Chart-19",
+  "Chart-21",
+  "Chart-22",
+  "Chart-25",
+  "Chart-26",
+  "Closure-10",
+  "Closure-102",
+  "Closure-103",
+  "Closure-104",
+  "Closure-122",
+  "Closure-127",
+  "Closure-132",
+  "Closure-15",
+  "Closure-3",
+  "Closure-34",
+  "Closure-39",
+  "Closure-42",
+  "Closure-44",
+  "Closure-52",
+  "Closure-54",
+  "Closure-58",
+  "Closure-6",
+  "Closure-66",
+  "Closure-69",
+  "Closure-7",
+  "Closure-75",
+  "Closure-76",
+  "Closure-82",
+  "Closure-84",
+  "Closure-93",
+  "Lang-22",
+  "Lang-24",
+  "Lang-35",
+  "Lang-40",
+  "Lang-43",
+  "Lang-44",
+  "Lang-45",
+  "Lang-51",
+  "Lang-9",
+  "Math-1",
+  "Math-102",
+  "Math-13",
+  "Math-16",
+  "Math-2",
+  "Math-20",
+  "Math-30",
+  "Math-40",
+  "Math-41",
+  "Math-44",
+  "Math-59",
+  "Math-62",
+  "Math-8",
+  "Math-93",
+  "Math-97",
+  "Mockito-14",
+  "Mockito-16",
+  "Mockito-2",
+  "Mockito-23",
+  "Mockito-27",
+  "Mockito-28",
+  "Mockito-35",
+  "Mockito-37",
+  "Mockito-4",
+  "Time-1",
+  "Time-12",
+  "Time-16",
+  "Time-20",
+  "Time-5",
+  "Time-6"
+ ],
+ "fidelity_doc_sha256_at_start": "ac9c7ab77fbc8b1ca31177d1a0908f40d707f19ef516310cb67fbc2be9df6d82",
+ "released": {
+  "find_top": [
+   4,
+   13,
+   20
+  ],
+  "entropy_only_f5": [
+   3,
+   11,
+   14
+  ],
+  "sus_shadowed_f5": [
+   -1,
+   40,
+   38
+  ],
+  "rerank_f5": [
+   1,
+   7,
+   9
+  ],
+  "sus_shadowed_f10": [
+   -1,
+   40,
+   38
+  ],
+  "rerank_f10": [
+   1,
+   6,
+   11
+  ]
+ },
+ "reimplementation": {
+  "find_top": [
+   4,
+   13,
+   20
+  ],
+  "entropy_only_f5": [
+   3,
+   11,
+   14
+  ],
+  "sus_shadowed_f5": [
+   -1,
+   40,
+   38
+  ],
+  "rerank_f5": [
+   1,
+   7,
+   9
+  ],
+  "sus_shadowed_f10": [
+   -1,
+   40,
+   38
+  ],
+  "rerank_f10": [
+   1,
+   6,
+   11
+  ]
+ },
+ "reimplementation_without_constants": {
+  "rerank_f5": [
+   3,
+   13,
+   17
+  ],
+  "rerank_f10": [
+   3,
+   12,
+   19
+  ]
+ },
+ "agreement": {
+  "find_top": true,
+  "entropy_only_f5": true,
+  "sus_shadowed_f5": true,
+  "rerank_f5": true,
+  "sus_shadowed_f10": true,
+  "rerank_f10": true
+ },
+ "ordering_filter5_without_constants": {
+  "top1": false,
+  "top3": true,
+  "top5": false
+ },
+ "receipt": "results/receipts/baseline-dev-released-attempt3.json.gz"
+}

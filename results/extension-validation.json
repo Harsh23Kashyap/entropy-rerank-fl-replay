@@ -1,0 +1,189 @@
+{
+ "validator": "validate/validate_extension.py",
+ "label": "separately implemented local validation",
+ "inputs": {
+  "results/extension/summary.json": "7a06ff3ed012b4cf77b7e8b1c3db12a8fd6ddacaf46deafb2cd145004925d5c8",
+  "results/extension/per_bug.jsonl": "624688b57de46f2445186fcbfa1ecca31289f7a26bcc50acfe2e65ed5d0c41e4",
+  "results/extension/progress.jsonl": "bb1547dd485779753025ce785247bb837f99734b11f1c5dd1f710c3ee527137f",
+  "results/extension/released-full-receipt.json.gz": "7cd38e2325d9c376452fd78faafede95515820e43b4608d6e2df8765176b07a0",
+  "environment/inputs-manifest.json": "d4f0154f860374b2f6526f6356e8ea2a35794dcbd562bcebb7496b84b2d75a79",
+  "results/freeze.json": "e06324f81d9853bce422fe700712176a17d52d8824c67b34f5c13e26799b30cc"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "input files match inputs-manifest.json sha256",
+   "ok": true,
+   "detail": "1106 of 1106 match"
+  },
+  {
+   "name": "sealed files unchanged (results/freeze.json)",
+   "ok": true,
+   "detail": "9 of 9 unchanged"
+  },
+  {
+   "name": "extension-run.json summary_sha256 matches summary.json",
+   "ok": true,
+   "detail": "7a06ff3ed012b4cf77b7e8b1c3db12a8fd6ddacaf46deafb2cd145004925d5c8"
+  },
+  {
+   "name": "Wald CI z constant identified",
+   "ok": true,
+   "detail": "z = 1.959964"
+  },
+  {
+   "name": "368 bugs with an entropy file",
+   "ok": true,
+   "detail": "368 found"
+  },
+  {
+   "name": "development slice is 70 of 368",
+   "ok": true,
+   "detail": "70 dev, 298 held out"
+  },
+  {
+   "name": "cohort membership equals the sealed rule (first 250 held-out bugs by sha256 cohort-v1)",
+   "ok": true,
+   "detail": "250 of 250 match; 0 outside the rule"
+  },
+  {
+   "name": "no development-slice bug in the cohort",
+   "ok": true,
+   "detail": "0 overlap"
+  },
+  {
+   "name": "per_bug.jsonl rows are in cohort order",
+   "ok": true,
+   "detail": "first mismatch at row none"
+  },
+  {
+   "name": "every per-bug row recomputed from raw lines (lines, buggy_lines, k4 and k9 [sbfl, rerank] ranks, auc_k4)",
+   "ok": true,
+   "detail": "0 mismatches over 250 rows"
+  },
+  {
+   "name": "per-bug identities (Top-5 equal at k4, 99 when no buggy line, ranks within 1..lines)",
+   "ok": true,
+   "detail": "0 violations"
+  },
+  {
+   "name": "primary endpoint: Top-1 counts, discordant counts, McNemar p, difference and Wald CI at k4",
+   "ok": true,
+   "detail": "recomputed sbfl 19/250, rerank 32/250, discordant 18+5, p 0.010622, diff 0.0520, CI 0.014958 to 0.089042"
+  },
+  {
+   "name": "identity: rerank minus sbfl equals rerank_only minus sbfl_only (primary)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "secondary Top-1/3/5 at k4 and k9 (counts, discordant, p, diff, CI)",
+   "ok": true,
+   "detail": "0 mismatched fields of 42"
+  },
+  {
+   "name": "primary block equals secondary k4 top1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Top-1 <= Top-3 <= Top-5 for both arms and windows",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "per-project Top-1 at k4 for 6 projects",
+   "ok": true,
+   "detail": "6 projects, mismatched: none"
+  },
+  {
+   "name": "projects with opposite sign and the 3-of-6 flag",
+   "ok": true,
+   "detail": "recomputed 1 of 6, flag False"
+  },
+  {
+   "name": "mechanism: window count and mean within-window AUC from raw lines",
+   "ok": true,
+   "detail": "52 windows with both a buggy and a clean line, mean 0.750000"
+  },
+  {
+   "name": "mechanism CI from an independent bootstrap (2,000 resamples, seed 0) within Monte Carlo tolerance 0.03",
+   "ok": true,
+   "detail": "independent CI 0.6635 to 0.8269, reported 0.6635 to 0.8269, max gap 0.0000"
+  },
+  {
+   "name": "verdict from the PROTOCOL.md rules in order",
+   "ok": true,
+   "detail": "recomputed 'supported'"
+  },
+  {
+   "name": "cohort counts: n, empty entropy files, non-empty files with no buggy line flagged",
+   "ok": true,
+   "detail": "recomputed n 250, empty 96, no flag 49 (disjoint from empty)"
+  },
+  {
+   "name": "uniform-shuffle expected Top-1 at k4",
+   "ok": true,
+   "detail": "recomputed 18.583333 of 250"
+  },
+  {
+   "name": "full-scale with-constants and find_top counts equal the unmodified released script's stdout in the receipt",
+   "ok": true,
+   "detail": "released stdout: find_top [24, 61, 94], filter5 {'sus_shadowed': [3, 222, 220], 'rerank': [28, 65, 75]}, filter10 {'sus_shadowed': [3, 222, 220], 'rerank': [27, 60, 80]}"
+  },
+  {
+   "name": "bugs_with_entropy_file equals the raw count",
+   "ok": true,
+   "detail": "368"
+  },
+  {
+   "name": "progress.jsonl start event carries the manifest aggregate sha256",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: swap per_bug rows 1 and 2",
+   "rejected": true
+  },
+  {
+   "name": "score change: Closure-126 k4 rerank rank 1 to 2",
+   "rejected": true
+  },
+  {
+   "name": "score change: primary rerank Top-1 count plus 1 in summary.json",
+   "rejected": true
+  },
+  {
+   "name": "score change: mechanism mean AUC plus 0.01",
+   "rejected": true
+  },
+  {
+   "name": "membership change: last cohort bug replaced by reserve bug Math-83 with its correct row",
+   "rejected": true
+  },
+  {
+   "name": "label flip: first buggy line of Closure-126 set to clean in the raw data",
+   "rejected": true
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": 0.052,
+  "top1_k4_rerank": 32,
+  "top1_k4_sbfl": 19,
+  "discordant_rerank_only": 18,
+  "discordant_sbfl_only": 5,
+  "mcnemar_p": 0.010622024536132812,
+  "ci95": [
+   0.014958028547918362,
+   0.08904197145208163
+  ],
+  "cohort_n": 250
+ },
+ "not_recomputed": [
+  "full-scale released-rule counts without the constants (released_rules_filter*_without_constants): no independent reimplementation of the released get_samples rules in this stage",
+  "inputs aggregate sha256 formula: checked only as equal between progress.jsonl and the manifest; every per-file sha256 was recomputed",
+  "bit-identical bootstrap CI: checked here within 0.03; the clean rerun checks it to 1e-9"
+ ]
+}

@@ -1,0 +1,17 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["study-074-bench"],
+  "steps": [
+    {"name": "list SBFL-only bugs", "actions": [{"click": "input[value=sbfl_only]"}], "expect": [{"text": ["#verdict", "SBFL order: first buggy line first\\. Re-rank: first buggy line (second|third|fourth|below)"]}, {"count": ["#case option", 5]}]},
+    {"name": "pick a re-rank-only bug", "actions": [{"click": "input[value=rerank_only]"}, {"select": ["#case", "Closure-63"]}], "expect": [{"text": ["#case-title", "Closure-63, Closure"]}, {"text": ["#verdict", "SBFL order: first buggy line fourth\\. Re-rank: first buggy line first"]}, {"count": ["#case option", 18]}]},
+    {"name": "compare both columns", "actions": [], "expect": [{"count": ["#bench-window .col.sbfl li", 4]}, {"count": ["#bench-window .col.rerank li", 4]}, {"text": ["#bench-window .col.rerank li[data-slot='1'] .src", "excerpt\\.equals\\(LINE\\)"]}]},
+    {"name": "open methods and limits", "actions": [{"click": "summary:has(#limits-h)"}], "expect": [{"visible": "[data-claim=C6]"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "colorSchemes": ["dark"],
+  "export": {"before": [{"click": "input[value=rerank_only]"}, {"select": ["#case", "Closure-63"]}], "trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "minTabStops": 8
+}

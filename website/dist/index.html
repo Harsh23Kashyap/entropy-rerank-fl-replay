@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>Unnaturalness, re-ranked: an independent check of SBFL plus InCoder entropy</title>
+  <meta name="description" content="An independent check of whether a code model's entropy helps spectrum-based fault localization put the buggy line first, with one bug's suspect lines open for inspection.">
+  <script type="module" crossorigin src="/entropy-rerank-fl-replay/assets/main-Uo-5o-fL.js"></script>
+  <link rel="stylesheet" crossorigin href="/entropy-rerank-fl-replay/assets/main-_nB8RrIF.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <p class="wordmark">Unnaturalness, re-ranked</p>
+    <nav aria-label="Sections">
+      <a href="#paper-h">The paper</a>
+      <a href="#bench-h">Bench</a>
+      <a href="#study-h">Our test</a>
+      <a href="#limits-h">Limits</a>
+    </nav>
+  </header>
+  <main id="main">
+    <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" hidden>
+      <p>The saved results could not be loaded, so nothing on this page can be shown. Check the connection and try again.</p>
+      <button id="retry" type="button">Retry</button>
+    </div>
+    <div id="app" hidden>
+      <section class="hero" aria-labelledby="q">
+        <div class="hero-text">
+          <h1 id="q">Does a code model's surprise at a line help fault localization put the buggy line first?</h1>
+          <h2 class="minor">What the paper reported: SBFL plus InCoder entropy on Defects4J</h2>
+          <p>The paper takes the lines that spectrum-based fault localization (SBFL) suspects most, adds how surprising each line is to the InCoder code model, sorts them again, and reports more bugs with a faulty line at the top of the list than SBFL alone (its Table II).</p>
+          <h2 class="minor">What we found: 250 held-out bugs, 4-line window, Top-1</h2>
+          <div class="chart" role="group" aria-labelledby="chart-cap">
+            <p id="chart-cap" class="chart-cap">Bugs with a buggy line at rank 1, out of <span data-dv="C1:250"></span>. The pale band marks the <span data-dv="C6:105"></span> bugs that can score at all.</p>
+            <div id="chart"></div>
+          </div>
+          <p class="claim" data-claim="C1"></p>
+          <p class="claim" data-claim="C2"></p>
+          <h2 class="minor">Control: random order inside each 4-line window</h2>
+          <p class="claim" data-claim="C5"></p>
+          <p class="actions"><a class="action" href="#bench-h">Open the bench</a></p>
+        </div>
+        <figure class="hero-example">
+          <figcaption>Saved example, <span id="ex-bug"></span>: the first bug in cohort order where only the re-rank puts a buggy line first</figcaption>
+          <div id="ex-window" class="window"></div>
+        </figure>
+      </section>
+
+      <details class="part paper">
+        <summary><h2 id="paper-h">The paper: its aim, its method and how close the released script came</h2></summary>
+        <div class="part-body">
+        <p class="byline">Revisiting Unnaturalness for Automated Program Repair in the Era of Large Language Models, by Yang, Kolak, Hellendoorn, Martins and Le Goues (ICSE).</p>
+        <div class="stack-grid">
+          <div>
+            <h3>What it set out to do</h3>
+            <p>Test whether entropy, a measure of how surprising code is to a language model, still helps program repair once models are large. The paper looks at three uses: finding the faulty line, ordering candidate patches, and telling correct from incorrect test-passing patches.</p>
+          </div>
+          <div>
+            <h3>Its method for finding the faulty line</h3>
+            <p>SBFL scores each line by how often failing tests run it. The paper keeps SBFL's top lines, computes each line's entropy with InCoder, and sorts those lines by a weighted sum that gives the SBFL score slightly more weight than the entropy. It then counts the Defects4J bugs whose faulty line lands at rank 1, in the top 3 and in the top 5.</p>
+          </div>
+          <div>
+            <h3>What we reproduced and how close we came</h3>
+            <p>We ran the authors' released script on their released files. Its SBFL counts match Table II exactly; its re-rank counts do not, which we read as a difference in setup and describe under Reproduction. No entropy was computed here.</p>
+          </div>
+        </div>
+        </div>
+      </details>
+
+      <details class="part" open>
+        <summary><h2 id="bench-h">Bench: one bug's four suspect lines, ranked twice</h2></summary>
+        <div class="part-body">
+          <p class="lead">Pick a bug from the held-out cohort and compare SBFL's order of its top lines with the re-rank of the same lines. Amber marks the buggy line. Bars compare each line's SBFL score and entropy with the rest of its window. Bugs with an empty released entropy file have no lines and are not listed.</p>
+          <div class="controls">
+            <fieldset class="outcomes">
+              <legend>List bugs where a buggy line comes first under</legend>
+              <label><input type="radio" name="outcome" value="rerank_only"> the re-rank only</label>
+              <label><input type="radio" name="outcome" value="sbfl_only"> the SBFL order only</label>
+              <label><input type="radio" name="outcome" value="both"> both orders</label>
+              <label><input type="radio" name="outcome" value="neither"> neither order</label>
+            </fieldset>
+            <div class="pickers">
+              <label class="field" for="case">Bug</label>
+              <select id="case"></select>
+              <div class="buttons">
+                <button id="play" type="button">Play the re-rank</button>
+                <button id="export" type="button">Export this case</button>
+              </div>
+              <p class="meta" id="playstate" aria-live="polite">ready</p>
+            </div>
+          </div>
+          <h3 id="case-title"></h3>
+          <p id="verdict" class="verdict"></p>
+          <div class="show" role="group" aria-label="Column to show">
+            <button type="button" class="seg" data-show="sbfl" aria-pressed="true">SBFL order</button>
+            <button type="button" class="seg" data-show="rerank" aria-pressed="false">Re-rank</button>
+          </div>
+          <div id="bench-window" class="window"></div>
+          <p class="meta" id="export-status" role="status" aria-live="polite"></p>
+        </div>
+      </details>
+
+      <details class="part">
+        <summary><h2 id="study-h">Our extension: one counting rule for both orders</h2></summary>
+        <div class="part-body">
+          <p class="lead">In the released script the two orders are counted by different rules. We sealed a protocol before the run that scores both orders by the rank of the first buggy line, on the same lines and scores, for bugs held out from our development slice.</p>
+          <h3>Top-1 on 250 held-out bugs, 4-line window, against the paper's gap</h3>
+          <p class="claim" data-claim="C3"></p>
+          <h3>Inside the 4-line window: entropy of buggy and clean lines</h3>
+          <p class="claim" data-claim="C4"></p>
+          <h3>Per project: 4-line window, Top-1</h3>
+          <p class="claim" data-claim="C7"></p>
+          <h3>Secondary measure: 9-line window, Top-1</h3>
+          <p class="claim" data-claim="C8"></p>
+        </div>
+      </details>
+
+      <details class="part">
+        <summary><h2 id="repro-h">Reproduction: the released script on the released files</h2></summary>
+        <div class="part-body">
+          <h3>Released rq1_fl.py, Table II's full-scale setting</h3>
+          <p class="claim" data-claim="C9"></p>
+          <p>We read this as a difference in setup. The released files do not cover every bug in Table II, and a replay of released outputs cannot show which inputs or which script version produced the published table. The direction of Table II holds under our single counting rule.</p>
+        </div>
+      </details>
+
+      <details class="part">
+        <summary><h2 id="limits-h">Methods and limits</h2></summary>
+        <div class="part-body">
+          <h3>Which of the 250 cohort bugs can score</h3>
+          <p class="claim" data-claim="C6"></p>
+          <h3>What was not run</h3>
+          <p class="claim" data-claim="C10"></p>
+          <h3>How the test was run</h3>
+          <ul>
+            <li>Cohort: held-out bugs ordered by a fixed hash of their names, first 250 taken, written down before the run.</li>
+            <li>Rule: both orders score the rank of the first buggy line; the re-ranked window is followed by the rest of the SBFL order.</li>
+            <li>Statistics: exact McNemar test on the paired Top-1 outcomes, a Wald interval for the paired difference, and a bootstrap interval for the within-window AUC.</li>
+            <li>Checks: a validator written separately from the producing code recomputed every reported field from the raw files, and a clean rerun matched byte for byte.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="part">
+        <summary><h2 id="evidence-h">Evidence</h2></summary>
+        <div class="part-body">
+          <p>Each sentence on this page is a claim from the study's claims file. Its evidence label says how it was checked.</p>
+          <dl id="evidence" class="pair-list"></dl>
+          <p class="meta">Data file sha256 <code id="data-sha"></code></p>
+        </div>
+      </details>
+
+      <details class="part">
+        <summary><h2 id="sources-h">Sources and licenses</h2></summary>
+        <div class="part-body">
+          <ul>
+            <li><a id="src-paper" href="https://arxiv.org/abs/2404.15236">The paper on arXiv</a>, by Yang, Kolak, Hellendoorn, Martins and Le Goues.</li>
+            <li><a id="src-artifact" href="https://doi.org/10.5281/zenodo.10851256">The authors' replication package on Zenodo</a>, CC-BY-4.0. The entropy values, SBFL scores and quoted Java lines on the bench come from it.</li>
+            <li>The quoted lines are from the Defects4J projects (Closure Compiler, Commons Lang, Commons Math, JFreeChart, Mockito and Joda-Time), each under its own open source license.</li>
+            <li>The design review followed the Unslop checklist by Damir Sokolovsky, under a Creative Commons Attribution license.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of Revisiting Unnaturalness for Automated Program Repair in the Era of Large Language Models; not affiliated with or endorsed by its authors.</p>
+  </footer>
+<p style="padding:1rem;text-align:center;font:inherit"><a href="https://github.com/Harsh23Kashyap/entropy-rerank-fl-replay">Source and supplied research evidence</a></p></body>
+</html>

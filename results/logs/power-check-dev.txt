@@ -1,0 +1,9 @@
+k=4 dev n=70: SBFL-only Top-1 hits b=3, re-rank-only c=4, both=3, discordance=0.100, mcnemar p=1.000
+   within-window AUC windows=17 mean=0.578; random-shuffle expected Top-1=6.5
+   precision floor half-width 0.05: n_min=154 (pool 298)
+   MDE at pool 298 (alpha .05 two-sided, power .8): 0.051 = 15.3 bugs; expected discordant pairs at 298: 29.8
+k=9 dev n=70: SBFL-only Top-1 hits b=3, re-rank-only c=5, both=3, discordance=0.114, mcnemar p=0.727
+   within-window AUC windows=28 mean=0.653; random-shuffle expected Top-1=5.8
+   precision floor half-width 0.05: n_min=176 (pool 298)
+   MDE at pool 298 (alpha .05 two-sided, power .8): 0.055 = 16.3 bugs; expected discordant pairs at 298: 34.1
+empty entropy.json in dev: 24/70; non-empty with no buggy line flagged: 14

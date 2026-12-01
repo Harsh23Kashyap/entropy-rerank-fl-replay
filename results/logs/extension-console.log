@@ -1,0 +1,32 @@
+launched 2026-12-01T20:02:55+0530
+{
+ "cohort": {
+  "rule": "held-out bugs sorted by sha256('cohort-v1:<id>'), first 250",
+  "n": 250,
+  "empty_entropy_files": 96,
+  "no_buggy_line_flagged": 49
+ },
+ "primary_top1_k4": {
+  "sbfl": 19,
+  "rerank": 32,
+  "sbfl_only": 5,
+  "rerank_only": 18,
+  "mcnemar_p": 0.010622024536132812,
+  "diff": 0.052,
+  "ci95": [
+   0.014958028547918362,
+   0.08904197145208163
+  ]
+ },
+ "mechanism_within_window_auc_k4": {
+  "windows": 52,
+  "mean": 0.75,
+  "ci95": [
+   0.6634615384615384,
+   0.8269230769230769
+  ]
+ },
+ "verdict": "supported"
+}
+exit_code 0
+finished 2026-12-01T20:24:53+0530
